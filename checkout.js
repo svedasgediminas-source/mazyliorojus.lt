@@ -1,14 +1,14 @@
 /* Mažylio rojus – užsakymo forma (tik LT rinka, tik lietuvių kalba).
    Užsakymų programa: window.SHOP_API (https://admin.mazyliorojus.lt; vietoje http://localhost:3101).
-   GET  /api/public/config    -> {open, stripe, ...}            (nepasiekiama -> tik pavedimas, forma vis tiek rodoma)
+   GET  /api/public/config    -> {open, stripe, paysera, ...}   (nepasiekiama -> tik pavedimas, forma vis tiek rodoma)
    GET  /api/public/shipping  -> {methods:[{id,price_cents}], lockers:{omniva:true,...}, bulky:[keys]}  (nepasiekiama -> numatytosios kainos)
    GET  /api/public/lockers?carrier=&q=  -> [{id,name,address,city}]
    POST /api/public/orders    {market:"LT", name, email, phone, delivery, carrier, locker_id?, locker_name?, address, city, postcode, country:"LT",
-                               comment, accept:true, website, items:[{sku,qty}], pay:"stripe"|"transfer", lang:"lt"}
+                               comment, accept:true, website, items:[{sku,qty}], pay:"stripe"|"paysera"|"transfer", lang:"lt"}
         -> {number, total_cents, pay:{receiver,iban,bank,purpose}, url?}   (kainos ir pristatymo kaina skaičiuojamos serveryje)
    POST /api/public/promo/check {code, items:[{sku,qty}], email, market:"LT"} -> {valid:true, code, discount_cents} | {valid:false, reason, min_cents}
         užsakyme siunčiamas promo_code; nuolaidą galutinai skaičiuoja serveris
-   POST /api/public/orders/status | /api/public/orders/pay-cancel {number,email}  – grįžus iš Stripe (?order=…&paid=1|0)
+   POST /api/public/orders/status | /api/public/orders/pay-cancel {number,email}  – grįžus iš Stripe ar Paysera (?order=…&paid=1|0)
    Jei užsakymų programa nepasiekiama – rodoma žinutė „Užsakymai bus priimami netrukus – parašykite info@mazyliorojus.lt“. */
 (function(){
 "use strict";
@@ -33,6 +33,7 @@ const E={contact:"Nurodykite vardą ir pavardę, el. paštą ir telefoną.",emai
   locker:"Pasirinkite paštomatą.",terms:"Pažymėkite, kad sutinkate su pirkimo–pardavimo taisyklėmis.",closed:"Šiuo metu užsakymų nepriimame. Parašykite mums – padėsime.",
   unavailable:"Kai kurių prekių nebėra arba pasikeitė kaina. Atnaujinkite puslapį ir patikrinkite krepšelį.",rate:"Per daug bandymų. Pabandykite vėliau.",
   delivery:"Šis pristatymo būdas negalimas. Pasirinkite kitą.",bulky:"Krepšelyje yra didelė prekė – ją galime pristatyti tik kurjeriu.",
+  payoff:"Šis mokėjimo būdas šiuo metu neprieinamas. Pasirinkite kitą.",
   net:"Nepavyko susisiekti su parduotuve. Patikrinkite ryšį ir bandykite dar kartą arba parašykite "+MAIL+".",any:"Užsakymo pateikti nepavyko. Bandykite dar kartą arba parašykite mums."};
 
 let cfg=null,ship=null,api=null/* null = dar nežinoma, true/false */,busy=false;
@@ -75,6 +76,9 @@ const methods=()=>(ship?ship.methods:DEF_SHIP);
 const bulky=()=>MR.lines().some(l=>l.p.b||(ship&&ship.bulky.has(l.p.k)));
 function shipCents(){const m=methods().find(x=>x.id===d.delivery);if(!m)return 0;return bulky()&&ship&&ship.bulkyC!=null?Math.max(ship.bulkyC,m.price_cents):m.price_cents}
 const online=()=>!!(cfg&&cfg.stripe);
+const bank=()=>!!(cfg&&cfg.paysera); /* Paysera: mokėjimas per elektroninę bankininkystę */
+const payWays=()=>[online()&&"stripe",bank()&&"paysera","transfer"].filter(Boolean);
+const payOnline=p=>p==="stripe"||p==="paysera";
 const lockerList=id=>!!(ship&&ship.lockers[id]&&!d.lfail);
 const lkLabel=x=>[x.name,x.address,x.city].filter(Boolean).join(", ");
 
@@ -84,8 +88,7 @@ function renderForm(err){
   if(!ls.length){$("#coB").innerHTML=`<p>Krepšelis tuščias.</p>`;return}
   const big=bulky();
   if(!d.delivery||(big&&isLocker(d.delivery)))d.delivery=big?"courier":(methods().find(m=>isLocker(m.id))||methods()[0]).id;
-  if(!d.pay)d.pay=online()?"stripe":"transfer";
-  if(!online())d.pay="transfer";
+  if(!d.pay||!payWays().includes(d.pay))d.pay=payWays()[0];
   if(api===false){
     $("#coB").innerHTML=`<p class="soon" role="status">Užsakymai bus priimami netrukus – parašykite <a href="mailto:${MAIL}">${MAIL}</a></p>
     <p class="note">Jūsų krepšelis išsaugotas šioje naršyklėje.</p>
@@ -110,8 +113,10 @@ function renderForm(err){
   </fieldset>
   <fieldset><legend>Apmokėjimas</legend>
    ${online()?`<label class="opt"><input type="radio" name="pay" value="stripe"${d.pay==="stripe"?" checked":""}><span>Kortele, Apple Pay, Google Pay arba Revolut Pay</span></label>`:""}
+   ${bank()?`<label class="opt"><input type="radio" name="pay" value="paysera"${d.pay==="paysera"?" checked":""}><span>Per elektroninę bankininkystę (Swedbank, SEB, Luminor, Revolut ir kt.)</span></label>`:""}
    <label class="opt"><input type="radio" name="pay" value="transfer"${d.pay==="transfer"?" checked":""}><span>Bankiniu pavedimu (mokėjimo duomenis parodysime pateikus užsakymą)</span></label>
    ${online()?`<p class="note">Mokėjimus apdoroja Stripe. Kortelės duomenis įvesite saugiame Stripe puslapyje – mes jų negauname.</p>`:""}
+   ${bank()?`<p class="note">Mokėjimus per banką apdoroja UAB „Paysera LT“. Banką pasirinksite Paysera puslapyje, prisijungsite savo banke – banko prisijungimo duomenų mes negauname.</p>`:""}
   </fieldset>
   <fieldset><legend>Nuolaidos kodas</legend>
    ${d.promo?`<div class="pok"><span>Pritaikytas kodas ${esc(d.promo.code)}: −${eur(disc)}</span><button type="button" class="lkb" id="coPoff">Pašalinti</button></div>`
@@ -127,7 +132,7 @@ function renderForm(err){
   <label class="chk"><input type="checkbox" name="accept" required${d.accept?" checked":""}><span>Susipažinau ir sutinku su <button type="button" class="lkb" data-info-co="taisykles">pirkimo–pardavimo taisyklėmis</button> ir <button type="button" class="lkb" data-info-co="privatumas">privatumo politika</button>.</span></label>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>
-  <button class="cta" type="submit" id="coGo"${closed?" disabled":""}>${d.pay==="stripe"?"Pateikti ir apmokėti":"Pateikti užsakymą"}</button>
+  <button class="cta" type="submit" id="coGo"${closed?" disabled":""}>${payOnline(d.pay)?"Pateikti ir apmokėti":"Pateikti užsakymą"}</button>
   <button class="cta ghost" type="button" id="coBack">Atgal į krepšelį</button>
   </form>`;
 }
@@ -214,7 +219,7 @@ dl.addEventListener("submit",async e=>{
     delivery:loc?"pastomatas":"kurjeris",carrier:d.delivery,country:"LT",
     address:loc?"":d.address.trim(),city:loc?"":d.city.trim(),postcode:loc?"":d.postcode.trim().toUpperCase(),
     comment:(d.comment||"").trim(),accept:true,website:f.elements.website.value,
-    items:ls.map(l=>({sku:l.sku,qty:l.qty})),pay:online()&&d.pay==="stripe"?"stripe":"transfer"};
+    items:ls.map(l=>({sku:l.sku,qty:l.qty})),pay:payWays().includes(d.pay)?d.pay:"transfer"};
   if(d.promo)body.promo_code=d.promo.code;
   if(loc&&d.locker){body.locker_id=d.locker.id;body.locker_name=d.locker.name;body.address=lkLabel(d.locker).slice(0,240)}
   else if(loc){body.locker_name=d.lname.trim();body.address=body.locker_name}
@@ -225,14 +230,14 @@ dl.addEventListener("submit",async e=>{
   busy=false;
   if(r.ok&&data.number){
     Array.from(MR.cart().keys()).forEach(k=>MR.setQty(k,0));d.promo=null;d.pcode="";d.pErr="";
-    if(body.pay==="stripe"&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
+    if(payOnline(body.pay)&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
       try{sessionStorage.setItem("mrOrder",JSON.stringify({n:data.number,e:body.email}))}catch(x){}
-      $("#coB").innerHTML=`<div class="ok redir" role="status" data-nr="${esc(data.number)}"><p>Nukreipiame į saugų Stripe mokėjimo puslapį…</p></div>`;
+      $("#coB").innerHTML=`<div class="ok redir" role="status" data-nr="${esc(data.number)}"><p>${body.pay==="paysera"?"Nukreipiame į Paysera – ten pasirinksite savo banką…":"Nukreipiame į saugų Stripe mokėjimo puslapį…"}</p></div>`;
       location.href=data.url;return;
     }
     renderOk(data,r.status===502?"Mokėjimo internetu pradėti nepavyko, bet užsakymas išsaugotas – galite apmokėti pavedimu.":"");return;
   }
-  if(r.status===502&&data.error==="stripe_failed"&&data.number){Array.from(MR.cart().keys()).forEach(k=>MR.setQty(k,0));renderOk(data,"Mokėjimo internetu pradėti nepavyko, bet užsakymas išsaugotas – galite apmokėti pavedimu.");return}
+  if(r.status===502&&(data.error==="stripe_failed"||data.error==="paysera_failed")&&data.number){Array.from(MR.cart().keys()).forEach(k=>MR.setQty(k,0));renderOk(data,"Mokėjimo internetu pradėti nepavyko, bet užsakymas išsaugotas – galite apmokėti pavedimu.");return}
   const code=r.status===429?"rate":data.error;
   if(typeof code==="string"&&code.indexOf("promo_")===0){
     d.pcode=body.promo_code||"";d.promo=null;
@@ -240,10 +245,11 @@ dl.addEventListener("submit",async e=>{
     renderForm();const pe=$("#coPerr");if(pe)pe.scrollIntoView({block:"center"});return;
   }
   if(code==="closed"&&cfg)cfg.open=false;
-  if(code==="stripe_off"&&cfg){cfg.stripe=false;d.pay="transfer"}
+  if(code==="stripe_off"&&cfg){cfg.stripe=false;d.pay=""}
+  if(code==="paysera_off"&&cfg){cfg.paysera=false;d.pay=""}
   if(code==="locker_unknown"){d.locker=null;d.lres=null}
   if(code==="carrier"||code==="carrier_off"||code==="bulky_locker")load().then(()=>renderForm(code==="bulky_locker"?E.bulky:E.delivery));
-  else renderForm(E[code==="locker_required"||code==="locker_unknown"?"locker":code]||E.any);
+  else renderForm(E[code==="locker_required"||code==="locker_unknown"?"locker":code]||(code==="stripe_off"||code==="paysera_off"?E.payoff:E.any));
 });
 function bankHTML(pay,total){
   return pay&&pay.iban?`<h3>Mokėjimo duomenys</h3><dl class="pay"><dt>Gavėjas</dt><dd>${esc(pay.receiver||"MB „Baltgate“")}</dd><dt>IBAN</dt><dd>${esc(pay.iban)}</dd>${pay.bank?`<dt>Bankas</dt><dd>${esc(pay.bank)}</dd>`:""}<dt>Paskirtis</dt><dd>${esc(pay.purpose||"")}</dd>${Number.isInteger(total)?`<dt>Suma</dt><dd>${eur(total)}</dd>`:""}</dl>`:"";
@@ -256,17 +262,17 @@ function renderOk(r,warn){
    <button class="cta" type="button" id="coDone">Gerai</button></div>`;
 }
 
-/* ---------- grįžimas iš Stripe: ?order=XX-2026-001&paid=1|0 ---------- */
+/* ---------- grįžimas iš Stripe ar Paysera: ?order=XX-2026-001&paid=1|0 ---------- */
 async function showReturn(nr,flag){
   let email="";try{const o=JSON.parse(sessionStorage.getItem("mrOrder")||"null");if(o&&o.n===nr)email=o.e}catch(x){}
   const ask=async()=>{if(!email||!API)return null;try{const r=await post(flag==="0"?"/api/public/orders/pay-cancel":"/api/public/orders/status",{number:nr,email});return r.ok?r.json():null}catch(x){return null}};
   let st=await ask();
   const paint=()=>{
     const ok=st&&st.found!==false&&st.paid;
-    if(ok||flag==="1"){$("#coT").textContent=ok?"Apmokėta":"Mokėjimas tikrinamas";
-      $("#coB").innerHTML=`<div class="ok" role="status"><h3>${ok?"Ačiū! Mokėjimą gavome.":"Ačiū! Tikriname mokėjimą."}</h3><p class="note">Užsakymo numeris</p><p class="nr">${esc(nr)}</p><p>${ok?"Patvirtinimą atsiuntėme el. paštu. Prekes išsiųsime artimiausiu metu.":"Kai Stripe patvirtins mokėjimą, atsiųsime patvirtinimą el. paštu."}</p><button class="cta" type="button" id="coDone">Gerai</button></div>`}
+    if(ok||flag==="1"||(st&&st.pending&&st.method==="paysera")){ /* Paysera: bankas priėmė, pinigai dar tvirtinami */$("#coT").textContent=ok?"Apmokėta":"Mokėjimas tikrinamas";
+      $("#coB").innerHTML=`<div class="ok" role="status"><h3>${ok?"Ačiū! Mokėjimą gavome.":"Ačiū! Tikriname mokėjimą."}</h3><p class="note">Užsakymo numeris</p><p class="nr">${esc(nr)}</p><p>${ok?"Patvirtinimą atsiuntėme el. paštu. Prekes išsiųsime artimiausiu metu.":"Kai mokėjimas bus patvirtintas, atsiųsime patvirtinimą el. paštu."}</p><button class="cta" type="button" id="coDone">Gerai</button></div>`}
     else{$("#coT").textContent="Mokėjimas nebaigtas";
-      $("#coB").innerHTML=`<div class="ok" role="status"><h3>Mokėjimas nebuvo užbaigtas</h3><p class="note">Užsakymo numeris</p><p class="nr">${esc(nr)}</p><p>${st&&st.pay&&st.pay.iban?"Užsakymą galite apmokėti bankiniu pavedimu:":"Jei norite užsakymą apmokėti pavedimu ar turite klausimų, parašykite "+MAIL+"."}</p>${st?bankHTML(st.pay,st.total_cents):""}<button class="cta" type="button" id="coDone">Gerai</button></div>`}
+      $("#coB").innerHTML=`<div class="ok" role="status"><h3>Mokėjimas nebuvo užbaigtas</h3><p class="note">Užsakymo numeris</p><p class="nr">${esc(nr)}</p><p>${st&&st.pay&&st.pay.iban?"Užsakymą galite apmokėti bankiniu pavedimu:":"Jei norite užsakymą apmokėti pavedimu ar turite klausimų, parašykite "+MAIL+"."}</p>${st?bankHTML(st.pay,st.total_cents):""}${st&&typeof st.pay_url==="string"&&/^https:\/\//.test(st.pay_url)?`<a class="cta" href="${esc(st.pay_url)}">Bandyti apmokėti dar kartą</a>`:""}<button class="cta${st&&st.pay_url?" ghost":""}" type="button" id="coDone">Gerai</button></div>`}
   };
   paint();MR.openDlg(dl);
   if(flag==="1"&&email&&!(st&&st.paid))for(let i=0;i<8;i++){await new Promise(r=>setTimeout(r,4000));if(!dl.open)return;const s2=await ask();if(s2&&s2.paid){st=s2;paint();return}}
@@ -284,7 +290,7 @@ window.MRcheckout={open(){
 try{
   const u=new URLSearchParams(location.search),nr=(u.get("order")||"").toUpperCase(),flag=u.get("paid");
   if(/^[A-Z]{2,4}-\d{4}-\d{3,}$/.test(nr)&&(flag==="0"||flag==="1")){
-    u.delete("order");u.delete("paid");const q=u.toString();
+    ["order","paid","data","ss1","ss2","ss3"].forEach(k=>u.delete(k));const q=u.toString(); /* Paysera prie grįžimo adreso prideda data, ss1, ss2 */
     history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash);
     load().then(()=>showReturn(nr,flag));
   }
