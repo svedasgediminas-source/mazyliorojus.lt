@@ -1,0 +1,6 @@
+_bb/
+node_modules/
+# privatu – neskelbti per GitHub Pages (savikaina, pelnas, tiekėjai, importo įrankiai)
+data/
+tools/
+SPEC.md

@@ -3,242 +3,365 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mažylio rojus – vaikų prekių el. parduotuvė | Netrukus atidarome</title>
-<meta name="description" content="Mažylio rojus – nauja vaikų prekių el. parduotuvė Lietuvoje: žaislai, kūdikių prekės, vaikų kambariui ir kelionėms. Vaikams nuo gimimo iki 10 metų. Atidarome 2027 m. pradžioje.">
+<title>Mažylio rojus – vaikų prekių el. parduotuvė | žaislai ir prekės kūdikiams</title>
+<meta name="description" content="Mažylio rojus – vaikų prekių el. parduotuvė Lietuvoje: Montessori ir mediniai žaislai, kaladėlės, dėlionės, kūryba, lauko žaislai, prekės kūdikiams ir vaikų kambariui. Pristatymas į paštomatą 3,49 € arba kurjeriu 5,99 €.">
 <link rel="canonical" href="https://mazyliorojus.lt/">
+<meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="lt_LT">
 <meta property="og:site_name" content="Mažylio rojus">
-<meta property="og:title" content="Mažylio rojus – vaikų prekių el. parduotuvė">
-<meta property="og:description" content="Žaislai, kūdikių prekės, vaikų kambariui ir kelionėms. Atidarome 2027 m. pradžioje.">
+<meta property="og:title" content="Mažylio rojus – viskas mažyliui vienoje vietoje">
+<meta property="og:description" content="Žaislai ir prekės vaikams nuo gimimo iki 10 metų: mediniai ir Montessori žaislai, kaladėlės, dėlionės, kūryba, prekės kūdikiams. Pristatymas visoje Lietuvoje.">
 <meta property="og:url" content="https://mazyliorojus.lt/">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#FFF8F0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"OnlineStore","name":"Mažylio rojus","url":"https://mazyliorojus.lt/","email":"info@mazyliorojus.lt","telephone":"+37067435027","vatID":"LT100021207211","legalName":"MB „Baltgate“","address":{"@type":"PostalAddress","streetAddress":"Šilutės pl. 35G-36","postalCode":"LT-94105","addressLocality":"Klaipėda","addressCountry":"LT"}}
+{"@context":"https://schema.org","@type":"OnlineStore","name":"Mažylio rojus","description":"Vaikų prekių el. parduotuvė Lietuvoje: žaislai ir prekės vaikams nuo gimimo iki 10 metų.","url":"https://mazyliorojus.lt/","logo":"https://mazyliorojus.lt/favicon.svg","email":"info@mazyliorojus.lt","telephone":"+37067435027","vatID":"LT100021207211","legalName":"MB „Baltgate“","taxID":"308175773","currenciesAccepted":"EUR","paymentAccepted":"Mokėjimo kortelė, Apple Pay, Google Pay, Revolut Pay, bankinis pavedimas","areaServed":{"@type":"Country","name":"Lietuva"},"address":{"@type":"PostalAddress","streetAddress":"Šilutės pl. 35G-36","postalCode":"LT-94105","addressLocality":"Klaipėda","addressCountry":"LT"},"contactPoint":{"@type":"ContactPoint","contactType":"customer service","email":"info@mazyliorojus.lt","telephone":"+37067435027","availableLanguage":"lt"}}
 </script>
 <style>
 :root{
   --cream:#FFF8F0;--cream-2:#FFEFE2;--ink:#22304A;--ink-2:#55627A;--muted:#6B7890;
   --mint:#3FA58A;--mint-d:#2D7F6A;--mint-l:#BFE8DA;--mint-xl:#E6F6F0;
-  --peach:#F08A6C;--peach-l:#FFD9CB;--sun:#FFC94D;--sun-l:#FFF0C7;--sky:#7FB8E6;--sky-l:#DCEBF8;
-  --card:#FFFFFF;--radius:22px;--shadow:0 6px 24px rgba(34,48,74,.08)
+  --peach:#F08A6C;--peach-d:#D9694A;--peach-l:#FFD9CB;--sun:#FFC94D;--sun-l:#FFF0C7;--sky:#7FB8E6;--sky-l:#DCEBF8;
+  --card:#FFFFFF;--line:#EADFD3;--radius:22px;--shadow:0 6px 24px rgba(34,48,74,.08);--err:#B3261E
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16.5px/1.55 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--mint-d)}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.15;margin:0}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:8px 12px;border-radius:10px;z-index:60}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 
-/* header */
-header{padding:18px 0}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.brand b{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:26px;line-height:1;white-space:nowrap}
-.brand small{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-top:2px}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--mint-xl);color:var(--mint-d);font-weight:800;font-size:14px;border-radius:99px;padding:7px 14px;white-space:nowrap}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--mint);display:inline-block;animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+/* viršutinė juosta */
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,248,240,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand b{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:24px;line-height:1;white-space:nowrap}
+.brand small{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.search{flex:1;display:flex;align-items:center;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:0 12px;min-width:0;color:var(--muted)}
+.search input{flex:1;border:0;background:transparent;padding:11px 6px;outline:none;min-width:0;color:var(--ink)}
+.search svg{flex:0 0 auto}
+.cartBtn{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:8px;border:0;background:var(--peach);color:#fff;font-weight:800;border-radius:14px;padding:11px 16px;box-shadow:0 6px 16px rgba(240,138,108,.3)}
+.cartBtn:hover{background:var(--peach-d)}
+.cartBtn .n{background:#fff;color:var(--peach-d);border-radius:99px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:13px;padding:0 6px}
+.cartBtn .t{display:inline}
 
-/* hero */
-.hero{padding:34px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(38px,6vw,62px);font-weight:800;letter-spacing:-.5px}
+/* įžanga */
+.hero{padding:28px 0 6px}
+.hero .wrap{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.4px}
 .hero h1 span{color:var(--peach)}
-.hero p.lead{font-size:clamp(17px,2.1vw,20px);color:var(--ink-2);margin:18px 0 26px;max-width:540px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;border-radius:14px;padding:13px 20px;text-decoration:none;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.main{background:var(--peach);color:#fff;box-shadow:0 6px 16px rgba(240,138,108,.35)}
-.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
-.when{margin-top:22px;font-weight:700;color:var(--muted);font-size:15px}
-.art{position:relative;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
-.art svg{width:100%;height:100%;display:block}
+.hero p{color:var(--ink-2);margin:10px 0 0;max-width:640px;font-size:clamp(16px,1.9vw,18.5px)}
+.perks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.perks li{background:#fff;border-radius:99px;padding:6px 13px;font-weight:700;color:var(--ink-2);font-size:14px;box-shadow:var(--shadow)}
+.perks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:8px;vertical-align:middle}
+.art{max-width:260px;width:100%;justify-self:center}
+.art svg{width:100%;height:auto;display:block}
 
-/* sections */
-section{padding:56px 0}
-.sec-h{text-align:center;max-width:640px;margin:0 auto 32px}
-.sec-h h2{font-size:clamp(28px,4vw,40px);font-weight:800}
-.sec-h p{color:var(--ink-2);margin:10px 0 0}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.cat{background:var(--card);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow)}
-.cat .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:14px}
-.cat h3{font-size:22px;font-weight:700}
-.cat p{margin:6px 0 0;color:var(--ink-2);font-size:15.5px}
-.c1 .ic{background:var(--peach-l)}.c2 .ic{background:var(--mint-l)}.c3 .ic{background:var(--sun-l)}.c4 .ic{background:var(--sky-l)}
+/* kategorijų plytelės */
+.tilesS{padding:22px 0 4px}
+.secH{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.secH h2{font-size:clamp(22px,3vw,30px);font-weight:800}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;list-style:none;margin:0;padding:0}
+.tile{width:100%;height:100%;border:2px solid transparent;background:#fff;border-radius:18px;padding:12px 10px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed="true"]{border-color:var(--mint);background:var(--mint-xl)}
+.tile .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center}
+.tile b{font-size:14px;line-height:1.25;font-weight:800}
+.tile small{font-size:12.5px;color:var(--muted);font-weight:700}
+.tile[disabled]{opacity:.45;cursor:default;transform:none}
+.t0 .ic,.t4 .ic,.t8 .ic{background:var(--peach-l)}.t1 .ic,.t5 .ic,.t9 .ic{background:var(--mint-l)}.t2 .ic,.t6 .ic,.t10 .ic{background:var(--sun-l)}.t3 .ic,.t7 .ic,.t11 .ic{background:var(--sky-l)}
 
-.why{background:#fff}
-.promises{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.pr{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border-radius:var(--radius);padding:22px}
-.pr .ic{flex:0 0 46px;height:46px;border-radius:14px;background:var(--mint-l);display:grid;place-items:center}
-.pr h3{font-size:19px;font-weight:700}
-.pr p{margin:4px 0 0;color:var(--ink-2);font-size:15.5px}
+/* filtrai */
+.filters{padding:18px 0 4px;position:relative}
+.fbar{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.ages{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ages .lb,.fl{font-weight:800;font-size:14px;color:var(--ink-2)}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--peach);border-color:var(--peach);color:#fff}
+.fl{display:flex;gap:8px;align-items:center}
+.fl select{border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:7px 10px;font-weight:600;max-width:200px}
+.tog{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px;color:var(--ink-2);cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--mint)}
+.fsp{flex:1}
+.resH{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.resH h2{font-size:clamp(20px,2.6vw,26px);font-weight:800}
+.count{color:var(--muted);font-size:14px;margin:0}
+.clr{border:0;background:var(--mint-xl);color:var(--mint-d);font-weight:800;border-radius:99px;padding:6px 12px;font-size:14px}
 
-.ages{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
-.ages span{background:#fff;border-radius:99px;padding:9px 16px;font-weight:800;box-shadow:var(--shadow);font-size:15px}
+/* prekių tinklelis */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:12px 0 26px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.card .ph{position:relative;aspect-ratio:1/1;background:#fff;border:0;padding:0;display:block;width:100%}
+.card .ph img{width:100%;height:100%;object-fit:contain;display:block}
+.badge{position:absolute;left:10px;top:10px;background:var(--sun-l);color:var(--ink);font-weight:800;font-size:12.5px;border-radius:99px;padding:3px 9px}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-family:Nunito,sans-serif;font-size:15.5px;font-weight:700;line-height:1.35;margin:0}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:hover{color:var(--mint-d)}
+.card h3 button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:4px}
+.card .mf{font-size:12.5px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+.card .sh{font-size:12.5px;color:var(--ink-2);font-weight:700}
+.card .sh i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px;vertical-align:middle}
+.card .sh i.pl{background:var(--sky)}
+.card .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}
+.price{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:21px;white-space:nowrap}
+.add{border:0;background:var(--mint);color:#fff;font-weight:800;border-radius:12px;padding:9px 12px;font-size:14.5px}
+.add:hover{background:var(--mint-d)}
+.add[disabled]{background:#C9D1DC;cursor:not-allowed}
+.more{display:block;margin:0 auto 40px;border:0;background:#fff;box-shadow:var(--shadow);border-radius:14px;padding:12px 22px;font-weight:800}
+.empty{background:#fff;border-radius:18px;padding:30px;text-align:center;color:var(--ink-2);grid-column:1/-1}
 
-.partners .box{background:var(--ink);color:#fff;border-radius:28px;padding:38px 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
-.partners h2{font-size:clamp(26px,3.5vw,34px);font-weight:800}
-.partners p{color:#C9D3E3;margin:10px 0 0}
-.partners .btn.main{justify-self:end}
+/* pažadai */
+.why{background:#fff;padding:34px 0;margin-top:10px}
+.why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.why li{background:var(--cream);border-radius:18px;padding:16px}
+.why b{display:block;font-family:"Baloo 2",sans-serif;font-size:18px;font-weight:700}
+.why span{color:var(--ink-2);font-size:14.5px}
 
-footer{padding:40px 0 50px;color:var(--ink-2);font-size:15px}
-footer .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+/* dialogai */
+dialog{border:0;border-radius:22px;padding:0;max-width:min(940px,calc(100vw - 24px));width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(34,48,74,.3);color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(34,48,74,.45)}
+.dh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.dh h2{font-size:22px;font-weight:800}
+.x{border:0;background:var(--cream);border-radius:12px;width:40px;height:40px;display:grid;place-items:center;flex:0 0 auto}
+.db{padding:18px}
+.narrow{max-width:min(640px,calc(100vw - 24px))}
+
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.gal .main{aspect-ratio:1/1;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gal .main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.thumbs button{border:2px solid var(--line);border-radius:10px;padding:0;width:58px;height:58px;overflow:hidden;background:#fff}
+.thumbs button[aria-current="true"]{border-color:var(--mint)}
+.thumbs img{width:100%;height:100%;object-fit:contain}
+.pd .mfb{font-size:13px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+.pd .price{font-size:30px}
+.vat{color:var(--muted);font-size:13.5px}
+.buy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.qty button{border:0;background:#fff;width:36px;height:40px;font-weight:800;font-size:18px}
+.qty input{width:44px;text-align:center;border:0;height:40px}
+.buy .add{padding:11px 18px;font-size:16px}
+.vsel{display:block;margin:10px 0;font-weight:700}
+.vsel select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;margin-top:4px}
+.ship{display:flex;gap:10px;align-items:flex-start;background:var(--mint-xl);border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700;font-size:15px}
+.ship.pl{background:var(--sky-l)}
+.ship small{display:block;font-weight:600;color:var(--ink-2)}
+.facts{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+.facts li{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:12px;padding:8px 12px;font-size:15px}
+.facts b{min-width:110px}
+.warn{background:#FFF4E5;border:2px solid #F5A93A;border-radius:14px;padding:10px 14px;margin:12px 0}
+.warn h3{font-family:Nunito,sans-serif;font-size:15.5px;font-weight:800;margin:0 0 4px;color:#8A4B00;display:flex;gap:8px;align-items:center}
+.warn ul{margin:0;padding-left:18px;font-weight:700;color:#5C3300}
+.pdS h3{font-size:19px;margin:18px 0 6px}
+.desc{white-space:pre-line;color:var(--ink-2);margin:6px 0}
+.specs{margin:6px 0;padding-left:18px;color:var(--ink-2)}
+.gpsr{font-size:14.5px;color:var(--ink-2);background:var(--cream);border-radius:14px;padding:12px 14px;margin-top:16px}
+.gpsr h3{font-family:Nunito,sans-serif;font-size:15px;font-weight:800;color:var(--ink);margin:0 0 4px}
+.gpsr p{margin:0 0 6px}
+
+.lines{list-style:none;margin:0;padding:0}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.line .nm{font-weight:700;font-size:15px;line-height:1.3}
+.line .sm{color:var(--muted);font-size:13px}
+.line .rt{text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.rm{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:0}
+.sum{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:14px 0 4px}
+.note{color:var(--ink-2);font-size:14px;margin:6px 0}
+.cta{display:block;width:100%;border:0;background:var(--peach);color:#fff;font-weight:800;font-size:17px;border-radius:14px;padding:14px;margin-top:14px;text-align:center;text-decoration:none}
+.cta:hover{background:var(--peach-d)}
+.cta[disabled]{background:#C9D1DC}
+.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.ghost:hover{background:var(--cream)}
+
+.legal h3{font-size:18px;margin:18px 0 6px}
+.legal p,.legal li{color:var(--ink-2);font-size:15px}
+.legal ul{padding-left:20px}
+.legal .form{background:var(--cream);border-radius:14px;padding:12px 14px}
+.legal .form p{margin:4px 0}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(160%);background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;z-index:70;transition:transform .25s;max-width:calc(100vw - 30px)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+.ck{position:fixed;left:12px;right:12px;bottom:12px;z-index:65;max-width:720px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(34,48,74,.22);padding:14px 16px;display:flex;gap:14px;align-items:center;font-size:14.5px;color:var(--ink-2)}
+.ck[hidden]{display:none}
+.ck p{margin:0;flex:1}
+.ck button.ok{border:0;background:var(--mint);color:#fff;font-weight:800;border-radius:12px;padding:10px 18px;flex:0 0 auto}
+.ck .lkb{border:0;background:none;padding:0;color:var(--mint-d);text-decoration:underline;font:inherit}
+
+footer{padding:36px 0 46px;color:var(--ink-2);font-size:15px;background:var(--cream-2);margin-top:0}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:24px}
 footer h3{font-size:18px;color:var(--ink);margin-bottom:6px}
 footer p{margin:0}
-footer .copy{grid-column:1/-1;border-top:1px solid #EADFD3;padding-top:18px;font-size:14px;color:var(--muted)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+footer button.lk{border:0;background:none;padding:0;color:var(--mint-d);text-decoration:underline;font-size:15px;text-align:left}
+footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
 
-@media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;gap:20px}
-  .art{max-width:340px;order:-1}
-  .cats{grid-template-columns:repeat(2,1fr)}
-  .promises{grid-template-columns:1fr}
-  .partners .box{grid-template-columns:1fr}
-  .partners .btn.main{justify-self:start}
-}
-@media (max-width:560px){
-  .wrap{padding:0 16px}
-  header .pill{display:none}
-  .brand b{font-size:23px}
-  .hero{padding:10px 0 40px}
-  section{padding:44px 0}
-  .cats{grid-template-columns:1fr}
-  .partners .box{padding:28px 22px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(4,1fr)}.why ul{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .art{display:none}
+  .tiles{display:flex;overflow-x:auto;gap:10px;padding:2px 2px 10px;scroll-snap-type:x proximity}
+  .tiles li{flex:0 0 132px;scroll-snap-align:start}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .pd{grid-template-columns:1fr}
   footer .wrap{grid-template-columns:1fr}
-  .btn{width:100%;justify-content:center}
+  header.top .wrap{flex-wrap:wrap;gap:10px}
+  .search{order:3;flex-basis:100%}
+  .brand{flex:1}
+  .fsp{display:none}
+  .ck{flex-direction:column;align-items:stretch}
 }
-@media (prefers-reduced-motion:reduce){.pill i{animation:none}.btn{transition:none}}
+@media (max-width:420px){
+  .wrap{padding:0 12px}
+  .brand small{display:none}
+  .cartBtn .t{display:none}
+  .card .bd{padding:10px}
+  .price{font-size:18px}
+  .add{padding:8px 10px;font-size:13.5px}
+  .why ul{grid-template-columns:1fr}
+  .fl select{max-width:150px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.tile{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#prekes">Pereiti prie prekių</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.8L21 7.5H7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 21h20z" fill="#F5A93A"/><path d="M12 10v5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="18" r="1.3" fill="#fff"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></symbol>
+  <!-- kategorijų piktogramos -->
+  <symbol id="c-wood" viewBox="0 0 48 48"><path d="M8 36a16 16 0 0 1 32 0" fill="none" stroke="#F08A6C" stroke-width="5" stroke-linecap="round"/><path d="M14.5 36a9.5 9.5 0 0 1 19 0" fill="none" stroke="#FFC94D" stroke-width="5" stroke-linecap="round"/><path d="M21 36a3 3 0 0 1 6 0" fill="none" stroke="#3FA58A" stroke-width="5" stroke-linecap="round"/><rect x="5" y="38" width="38" height="4" rx="2" fill="#B07A4F"/></symbol>
+  <symbol id="c-blocks" viewBox="0 0 48 48"><rect x="7" y="25" width="16" height="16" rx="3.5" fill="#7FB8E6"/><rect x="25" y="25" width="16" height="16" rx="3.5" fill="#3FA58A"/><rect x="16" y="7" width="16" height="16" rx="3.5" fill="#F08A6C"/><circle cx="24" cy="15" r="3" fill="#fff" opacity=".7"/></symbol>
+  <symbol id="c-stem" viewBox="0 0 48 48"><path d="M19 7h10M21 7v11L10 37a4 4 0 0 0 3.5 6h21a4 4 0 0 0 3.5-6L27 18V7" fill="#fff" stroke="#22304A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.5 30h17l4.5 7.6a2.6 2.6 0 0 1-2.3 3.9H13.3A2.6 2.6 0 0 1 11 37.6z" fill="#3FA58A"/><circle cx="21" cy="35" r="2" fill="#fff"/><circle cx="27" cy="33" r="1.4" fill="#fff"/></symbol>
+  <symbol id="c-doll" viewBox="0 0 48 48"><circle cx="14" cy="12" r="5.5" fill="#C98B5E"/><circle cx="34" cy="12" r="5.5" fill="#C98B5E"/><circle cx="24" cy="20" r="11" fill="#D9A06F"/><ellipse cx="24" cy="38" rx="12" ry="8" fill="#D9A06F"/><ellipse cx="24" cy="24" rx="5" ry="3.6" fill="#F3D6B8"/><circle cx="20" cy="18" r="1.6" fill="#22304A"/><circle cx="28" cy="18" r="1.6" fill="#22304A"/><circle cx="24" cy="23" r="1.6" fill="#22304A"/><path d="M24 33l-3 2.5 3 2.5 3-2.5z" fill="#F08A6C"/></symbol>
+  <symbol id="c-puzzle" viewBox="0 0 48 48"><path d="M9 15h8a4.5 4.5 0 1 1 9 0h8v8a4.5 4.5 0 1 1 0 9v8H9z" fill="#FFC94D"/><path d="M9 15h8a4.5 4.5 0 1 1 9 0h8v8a4.5 4.5 0 1 1 0 9v8H9z" fill="none" stroke="#D99B1C" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="31" r="2.4" fill="#F08A6C"/></symbol>
+  <symbol id="c-art" viewBox="0 0 48 48"><path d="M24 6C12.4 6 5 14.6 5 23.5 5 33 12.4 41 22 41c3.2 0 4-2 3-4.5-1-2.4.4-4.5 3-4.5h5c5.6 0 10-4 10-9.4C43 13 35 6 24 6z" fill="#FFD9CB"/><circle cx="15" cy="20" r="3.3" fill="#F08A6C"/><circle cx="23" cy="14" r="3.3" fill="#FFC94D"/><circle cx="32" cy="16" r="3.3" fill="#3FA58A"/><circle cx="14" cy="30" r="3.3" fill="#7FB8E6"/></symbol>
+  <symbol id="c-role" viewBox="0 0 48 48"><rect x="21" y="9" width="6" height="4" rx="2" fill="#22304A"/><path d="M8 18h32" stroke="#22304A" stroke-width="3" stroke-linecap="round"/><path d="M10 22h28v11a7 7 0 0 1-7 7H17a7 7 0 0 1-7-7z" fill="#F08A6C"/><path d="M10 26H5M38 26h5" stroke="#22304A" stroke-width="3" stroke-linecap="round"/><rect x="15" y="27" width="18" height="3" rx="1.5" fill="#fff" opacity=".6"/></symbol>
+  <symbol id="c-sun" viewBox="0 0 48 48"><circle cx="34" cy="13" r="6" fill="#FFC94D"/><path d="M34 3v2.5M34 20.5V23M24 13h2.5M41.5 13H44M27 6l1.8 1.8M39.2 18.2 41 20M27 20l1.8-1.8M39.2 7.8 41 6" stroke="#FFC94D" stroke-width="2.2" stroke-linecap="round"/><path d="M9 22h22l-3 20H12z" fill="#3FA58A"/><path d="M9 22a11 11 0 0 1 22 0" fill="none" stroke="#22304A" stroke-width="2.4"/><rect x="7" y="20" width="26" height="4" rx="2" fill="#2D7F6A"/></symbol>
+  <symbol id="c-baby" viewBox="0 0 48 48"><path d="M27 27l11 11" stroke="#7FB8E6" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="40" r="4" fill="none" stroke="#7FB8E6" stroke-width="3"/><circle cx="19" cy="19" r="12" fill="#F08A6C"/><circle cx="15" cy="15" r="3" fill="#fff" opacity=".55"/><circle cx="22" cy="22" r="2" fill="#FFC94D"/><circle cx="14" cy="23" r="1.6" fill="#fff"/><circle cx="23" cy="13" r="1.6" fill="#fff"/></symbol>
+  <symbol id="c-room" viewBox="0 0 48 48"><rect x="6" y="12" width="6" height="28" rx="2" fill="#7FB8E6"/><rect x="6" y="26" width="36" height="9" rx="2.5" fill="#F08A6C"/><rect x="14" y="20" width="12" height="7" rx="3.5" fill="#fff" stroke="#EADFD3" stroke-width="1.5"/><rect x="36" y="22" width="6" height="18" rx="2" fill="#7FB8E6"/><circle cx="36" cy="10" r="3" fill="#FFC94D"/><path d="M30 8l1 2M41 8l-1 2" stroke="#FFC94D" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="c-ride" viewBox="0 0 48 48"><circle cx="12" cy="33" r="7" fill="none" stroke="#22304A" stroke-width="3"/><circle cx="36" cy="33" r="7" fill="none" stroke="#22304A" stroke-width="3"/><path d="M12 33l8-13h12l4 13M20 20l-3-6M32 20l2-8h4" fill="none" stroke="#3FA58A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="11" width="9" height="4" rx="2" fill="#F08A6C"/></symbol>
+  <symbol id="c-school" viewBox="0 0 48 48"><path d="M17 10a7 7 0 0 1 14 0" fill="none" stroke="#2D7F6A" stroke-width="3"/><rect x="10" y="11" width="28" height="31" rx="8" fill="#3FA58A"/><path d="M10 22a8 8 0 0 1 8-6h12a8 8 0 0 1 8 6z" fill="#2D7F6A"/><rect x="16" y="28" width="16" height="10" rx="3" fill="#FFC94D"/><rect x="22" y="26" width="4" height="5" rx="1.5" fill="#22304A"/></symbol>
+</svg>
 
-<header>
+<header class="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Mažylio rojus – pradžia">
-      <svg width="54" height="43" viewBox="0 0 78 62" aria-hidden="true"><path d="M20 54h40a16 16 0 0 0 2-31.9A20 20 0 0 0 24.4 16 14 14 0 0 0 20 54z" fill="#BFE8DA"/><path d="M39 44.5c-1 0-9.5-5.6-9.5-11.6a5.4 5.4 0 0 1 9.5-3.5 5.4 5.4 0 0 1 9.5 3.5c0 6-8.5 11.6-9.5 11.6z" fill="#F08A6C"/><circle cx="64" cy="10" r="5" fill="#FFC94D"/></svg>
+      <svg width="48" height="38" viewBox="0 0 78 62" aria-hidden="true"><path d="M20 54h40a16 16 0 0 0 2-31.9A20 20 0 0 0 24.4 16 14 14 0 0 0 20 54z" fill="#BFE8DA"/><path d="M39 44.5c-1 0-9.5-5.6-9.5-11.6a5.4 5.4 0 0 1 9.5-3.5 5.4 5.4 0 0 1 9.5 3.5c0 6-8.5 11.6-9.5 11.6z" fill="#F08A6C"/><circle cx="64" cy="10" r="5" fill="#FFC94D"/></svg>
       <span><b>Mažylio rojus</b><small>vaikų prekių parduotuvė</small></span>
     </a>
-    <span class="pill"><i></i>Netrukus atidarome</span>
+    <label class="search"><span class="sr">Paieška</span>
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Ieškoti prekių, pvz. dėlionė, kaladėlės" autocomplete="off" enterkeyhint="search" maxlength="60">
+    </label>
+    <button class="cartBtn" id="cartBtn" type="button" aria-label="Krepšelis"><svg width="22" height="22" aria-hidden="true"><use href="#i-cart"/></svg><span class="t">Krepšelis</span><span class="n" id="cartN">0</span></button>
   </div>
 </header>
 
-<main>
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Viskas mažyliui – <span>vienoje vietoje</span></h1>
-      <p class="lead">Mažylio rojus – nauja lietuviška vaikų prekių el. parduotuvė. Žaislai, kūdikių prekės, vaikų kambariui ir kelionėms – vaikams nuo gimimo iki 10 metų.</p>
-      <div class="cta">
-        <a class="btn main" href="mailto:info@mazyliorojus.lt?subject=Pranešti%20apie%20atidarymą">✉ Pranešti man apie atidarymą</a>
-        <a class="btn ghost" href="#kas-bus">Ką rasite</a>
-      </div>
-      <p class="when">Atidarome 2027 m. pradžioje</p>
-    </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 440 440">
-        <circle cx="220" cy="220" r="200" fill="#FFEFE2"/>
-        <path d="M70 300a150 150 0 0 1 300 0" fill="none" stroke="#F08A6C" stroke-width="26" stroke-linecap="round"/>
-        <path d="M110 300a110 110 0 0 1 220 0" fill="none" stroke="#FFC94D" stroke-width="26" stroke-linecap="round"/>
-        <path d="M150 300a70 70 0 0 1 140 0" fill="none" stroke="#3FA58A" stroke-width="26" stroke-linecap="round"/>
-        <path d="M78 330h84a30 30 0 0 0 3-59.8A38 38 0 0 0 92 262a27 27 0 0 0-14 68z" fill="#fff"/>
-        <path d="M282 330h84a30 30 0 0 0 3-59.8A38 38 0 0 0 296 262a27 27 0 0 0-14 68z" fill="#fff"/>
-        <g transform="translate(300 64)"><ellipse cx="34" cy="38" rx="30" ry="34" fill="#F08A6C"/><ellipse cx="23" cy="25" rx="7" ry="11" fill="#fff" opacity=".45"/><path d="M28 71h12l-6 7z" fill="#F08A6C"/><path d="M34 78c-7 7 7 11 0 18s6 8 0 10" fill="none" stroke="#2D7F6A" stroke-width="3.5" stroke-linecap="round"/></g>
-        <g transform="translate(70 90)"><rect x="0" y="0" width="58" height="58" rx="10" fill="#7FB8E6"/><text x="29" y="41" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="34" fill="#fff" text-anchor="middle">A</text></g>
-        <g transform="translate(118 128) rotate(8)"><rect x="0" y="0" width="50" height="50" rx="9" fill="#3FA58A"/><text x="25" y="36" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="29" fill="#fff" text-anchor="middle">B</text></g>
-        <circle cx="210" cy="96" r="9" fill="#FFC94D"/><circle cx="250" cy="70" r="5" fill="#7FB8E6"/><circle cx="182" cy="62" r="4" fill="#F08A6C"/>
-        <path d="M200 368c-6 0-36-20-36-42a19 19 0 0 1 36-9 19 19 0 0 1 36 9c0 22-30 42-36 42z" fill="#F08A6C"/>
-      </svg>
-    </div>
-  </div>
-</div>
-
-<section id="kas-bus">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>Ką rasite Mažylio rojuje</h2>
-      <p>Atrinktos prekės iš patikimų Europos gamintojų ir tiekėjų.</p>
-    </div>
-    <div class="cats">
-      <div class="cat c1">
-        <div class="ic"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="15" width="12" height="12" rx="3" fill="#F08A6C"/><rect x="17" y="15" width="12" height="12" rx="3" fill="#3FA58A"/><rect x="10" y="3" width="12" height="12" rx="3" fill="#FFC94D"/></svg></div>
-        <h3>Žaislai</h3>
-        <p>Montessori ir mediniai žaislai, kaladėlės, dėlionės, kūryba ir lavinamieji rinkiniai.</p>
-      </div>
-      <div class="cat c2">
-        <div class="ic"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 4h10v5l3 4v14a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V13l3-4z" fill="#3FA58A"/><rect x="10" y="2" width="12" height="4" rx="2" fill="#2D7F6A"/><rect x="11" y="16" width="10" height="7" rx="2" fill="#fff" opacity=".7"/></svg></div>
-        <h3>Kūdikiams</h3>
-        <p>Miegas, maitinimas, priežiūra ir viskas, ko reikia pirmaisiais mėnesiais.</p>
-      </div>
-      <div class="cat c3">
-        <div class="ic"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26V12l12-8 12 8v14z" fill="#F0A93A"/><rect x="12" y="17" width="8" height="9" rx="2" fill="#fff"/><path d="M2 13 16 3l14 10" fill="none" stroke="#22304A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Vaikų kambariui</h3>
-        <p>Lovytės, patalynė, sienų dekoras, žaidimų kilimėliai ir palapinės.</p>
-      </div>
-      <div class="cat c4">
-        <div class="ic"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="25" r="4" fill="#22304A"/><circle cx="23" cy="25" r="4" fill="#22304A"/><path d="M5 9h7l3 10h12a1 1 0 0 0 1-1.2L26 11H14" fill="none" stroke="#3E86C6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Kelionėms ir važinėjimui</h3>
-        <p>Vežimėliai, kelionių priedai, balansiniai dviratukai ir paspirtukai.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="why">
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>Kodėl Mažylio rojus</h2>
-    </div>
-    <div class="promises">
-      <div class="pr">
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#3FA58A"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h3>Saugios prekės</h3><p>Tik prekės su CE ženklu ir saugos informacija lietuvių kalba.</p></div>
-      </div>
-      <div class="pr">
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="11" rx="2" fill="#3FA58A"/><path d="M15 9h4l3 4v4h-7z" fill="#2D7F6A"/><circle cx="7" cy="18" r="2.2" fill="#22304A"/><circle cx="18" cy="18" r="2.2" fill="#22304A"/></svg></div>
-        <div><h3>Pristatymas visoje Lietuvoje</h3><p>Į paštomatą arba kurjeriu iki durų.</p></div>
-      </div>
-      <div class="pr">
-        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="#3FA58A" stroke-width="2.6" stroke-linecap="round"/><path d="M4 3v5h5" fill="none" stroke="#3FA58A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h3>14 dienų grąžinimas</h3><p>Persigalvojote? Prekę galite grąžinti per 14 dienų.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="sec-h">
-      <h2>Kiekvienam amžiui</h2>
-      <p>Prekes galėsite rinktis pagal vaiko amžių.</p>
-    </div>
-    <div class="ages">
-      <span>0–6 mėn.</span><span>6–12 mėn.</span><span>1–3 m.</span><span>3–6 m.</span><span>6–10 m.</span>
-    </div>
-  </div>
-</section>
-
-<section class="partners" id="tiekejams">
-  <div class="wrap">
-    <div class="box">
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
       <div>
-        <h2>Esate gamintojas ar tiekėjas?</h2>
-        <p>Ieškome partnerių, siūlančių kokybiškas vaikų prekes ir siuntimą tiesiai pirkėjui (dropshipping). Parašykite mums – atsakysime greitai.</p>
+        <h1>Viskas mažyliui – <span>vienoje vietoje</span></h1>
+        <p>Mediniai ir Montessori žaislai, kaladėlės, dėlionės, kūrybos rinkiniai, prekės kūdikiams ir vaikų kambariui – vaikams nuo gimimo iki 10 metų. Prie kiekvienos prekės nurodome amžių, įspėjimus ir gamintoją.</p>
+        <ul class="perks"><li>Paštomatas 3,49 €, kurjeris 5,99 €</li><li>14 dienų grąžinimas</li><li>Kortele, Apple Pay, Google Pay, Revolut Pay arba pavedimu</li></ul>
       </div>
-      <a class="btn main" href="mailto:info@mazyliorojus.lt?subject=Bendradarbiavimas">info@mazyliorojus.lt</a>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 440 400">
+          <circle cx="220" cy="210" r="185" fill="#FFEFE2"/>
+          <path d="M70 300a150 150 0 0 1 300 0" fill="none" stroke="#F08A6C" stroke-width="26" stroke-linecap="round"/>
+          <path d="M110 300a110 110 0 0 1 220 0" fill="none" stroke="#FFC94D" stroke-width="26" stroke-linecap="round"/>
+          <path d="M150 300a70 70 0 0 1 140 0" fill="none" stroke="#3FA58A" stroke-width="26" stroke-linecap="round"/>
+          <path d="M78 330h84a30 30 0 0 0 3-59.8A38 38 0 0 0 92 262a27 27 0 0 0-14 68z" fill="#fff"/>
+          <path d="M282 330h84a30 30 0 0 0 3-59.8A38 38 0 0 0 296 262a27 27 0 0 0-14 68z" fill="#fff"/>
+          <g transform="translate(300 54)"><ellipse cx="34" cy="38" rx="30" ry="34" fill="#F08A6C"/><ellipse cx="23" cy="25" rx="7" ry="11" fill="#fff" opacity=".45"/><path d="M28 71h12l-6 7z" fill="#F08A6C"/><path d="M34 78c-7 7 7 11 0 18s6 8 0 10" fill="none" stroke="#2D7F6A" stroke-width="3.5" stroke-linecap="round"/></g>
+          <g transform="translate(70 80)"><rect width="58" height="58" rx="10" fill="#7FB8E6"/><text x="29" y="41" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="34" fill="#fff" text-anchor="middle">A</text></g>
+          <g transform="translate(118 118) rotate(8)"><rect width="50" height="50" rx="9" fill="#3FA58A"/><text x="25" y="36" font-family="Baloo 2,Nunito,sans-serif" font-weight="800" font-size="29" fill="#fff" text-anchor="middle">B</text></g>
+          <circle cx="210" cy="86" r="9" fill="#FFC94D"/><circle cx="250" cy="60" r="5" fill="#7FB8E6"/><circle cx="182" cy="52" r="4" fill="#F08A6C"/>
+          <path d="M200 368c-6 0-36-20-36-42a19 19 0 0 1 36-9 19 19 0 0 1 36 9c0 22-30 42-36 42z" fill="#F08A6C"/>
+        </svg>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="tilesS" aria-labelledby="catH">
+    <div class="wrap">
+      <div class="secH"><h2 id="catH">Kategorijos</h2></div>
+      <ul class="tiles" id="tiles"></ul>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="Filtrai">
+    <div class="wrap">
+      <div class="fbar">
+        <div class="ages" id="ages" role="group" aria-label="Vaiko amžius"></div>
+        <span class="fsp"></span>
+        <label class="fl">Prekės ženklas
+          <select id="brand"><option value="">Visi</option></select>
+        </label>
+        <label class="fl">Rikiuoti
+          <select id="sort">
+            <option value="rec">Rekomenduojamos</option>
+            <option value="asc">Pigiausios</option>
+            <option value="desc">Brangiausios</option>
+            <option value="az">Pavadinimas A–Ž</option>
+          </select>
+        </label>
+        <label class="tog"><input type="checkbox" id="stock"> Tik turimos</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="prekes" aria-labelledby="resT" tabindex="-1">
+    <div class="resH"><h2 id="resT">Visos prekės</h2><span id="clrBox"></span></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more" type="button" hidden>Rodyti daugiau prekių</button>
+  </section>
+
+  <section class="why" aria-label="Kodėl Mažylio rojus">
+    <div class="wrap">
+      <ul>
+        <li><b>Aiški informacija</b><span>Amžius, įspėjimai, gamintojas ar atsakingas asmuo ES – prie kiekvienos prekės.</span></li>
+        <li><b>Greitas pristatymas</b><span>Iš Lietuvos sandėlių – per 1–3 d. d., iš Lenkijos – per 3–5 d. d.</span></li>
+        <li><b>Patogus apmokėjimas</b><span>Kortele, Apple Pay, Google Pay, Revolut Pay arba bankiniu pavedimu.</span></li>
+        <li><b>14 dienų grąžinimas</b><span>Persigalvojote? Per 14 dienų galite atsisakyti pirkimo.</span></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
     <div>
       <h3>Mažylio rojus</h3>
-      <p>Vaikų prekių el. parduotuvė Lietuvoje.<br>Atidarome 2027 m. pradžioje.</p>
+      <p>Vaikų prekių el. parduotuvė Lietuvoje. Kainos nurodytos eurais, su 21 % PVM. Pristatymo kaina – pagal pasirinktą būdą (paštomatas 3,49 €, kurjeris 5,99 €), rodoma prieš patvirtinant užsakymą.</p>
+    </div>
+    <div>
+      <h3>Pirkėjams</h3>
+      <ul>
+        <li><button class="lk" type="button" data-info="pristatymas">Pristatymas ir apmokėjimas</button></li>
+        <li><button class="lk" type="button" data-info="taisykles">Pirkimo–pardavimo taisyklės</button></li>
+        <li><button class="lk" type="button" data-info="grazinimas">Grąžinimas ir atsisakymo forma</button></li>
+        <li><button class="lk" type="button" data-info="privatumas">Privatumo politika</button></li>
+      </ul>
     </div>
     <div>
       <h3>Kontaktai</h3>
@@ -248,9 +371,377 @@ footer .copy{grid-column:1/-1;border-top:1px solid #EADFD3;padding-top:18px;font
       PVM mokėtojo kodas LT100021207211<br>
       Šilutės pl. 35G-36, LT-94105 Klaipėda</p>
     </div>
-    <p class="copy">© 2026 MB „Baltgate“. Ši svetainė nenaudoja slapukų.</p>
+    <p class="copy">© 2026 MB „Baltgate“. Mokėjimus apdoroja Stripe. Naudojama tik būtina naršyklės saugykla – stebėjimo ir reklamos slapukų nėra.</p>
   </div>
 </footer>
 
+<dialog id="pdDlg" aria-labelledby="pdT">
+  <div class="dh"><h2 id="pdT">Prekė</h2><button class="x" type="button" data-close aria-label="Uždaryti"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+  <div class="db" id="pdB"></div>
+</dialog>
+
+<dialog id="cartDlg" class="narrow" aria-labelledby="cartT">
+  <div class="dh"><h2 id="cartT">Krepšelis</h2><button class="x" type="button" data-close aria-label="Uždaryti"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+  <div class="db" id="cartB"></div>
+</dialog>
+
+<dialog id="infoDlg" class="narrow" aria-labelledby="infoT">
+  <div class="dh"><h2 id="infoT">Informacija</h2><button class="x" type="button" data-close aria-label="Uždaryti"><svg width="20" height="20"><use href="#i-x"/></svg></button></div>
+  <div class="db legal" id="infoB"></div>
+</dialog>
+
+<div class="ck" id="ck" role="region" aria-label="Pranešimas apie slapukus" hidden>
+  <p>Naudojame tik būtiną naršyklės saugyklą – krepšeliui ir šiam pasirinkimui įsiminti. Analitikos ir reklamos slapukų nenaudojame. <button class="lkb" type="button" data-info="privatumas">Privatumo politika</button></p>
+  <button class="ok" type="button" id="ckOk">Supratau</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Užsakymų programos adresas: gyvai – admin.mazyliorojus.lt, vietoje – localhost:3101 */
+window.SHOP_API=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)?"http://localhost:3101":"https://admin.mazyliorojus.lt";
+/* Bazinis katalogas: kategorijų indeksai fiksuoti (prekės nurodo juos lauke c). Prekės – catalog-mr.js (window.CATALOG_MR.p). */
+window.CATALOG=/*CATALOG_START*/{"cats":[
+{"i":"wood","lt":["Montessori ir mediniai žaislai","Lavinamieji žaislai iš medžio"]},
+{"i":"blocks","lt":["Kaladėlės ir konstruktoriai","Statyti, jungti, kurti"]},
+{"i":"stem","lt":["STEM ir eksperimentai","Mokslas žaidžiant"]},
+{"i":"doll","lt":["Lėlės ir pliušiniai","Lėlės, priedai, minkšti žaislai"]},
+{"i":"puzzle","lt":["Dėlionės ir stalo žaidimai","Visai šeimai"]},
+{"i":"art","lt":["Kūryba ir piešimas","Piešimas, lipdymas, rankdarbiai"]},
+{"i":"role","lt":["Vaidmenų žaidimai","Virtuvėlės, parduotuvės, įrankiai"]},
+{"i":"sun","lt":["Lauko, smėlio ir vonios žaislai","Kieme, paplūdimyje, vonioje"]},
+{"i":"baby","lt":["Kūdikiams","Barškučiai, kilimėliai, maitinimas, priežiūra"]},
+{"i":"room","lt":["Vaikų kambarys","Baldai, dekoras, patalynė"]},
+{"i":"ride","lt":["Važinėjimas ir kelionės","Balansiniai dviratukai, paspirtukai, stumdukai"]},
+{"i":"school","lt":["Mokyklai","Kuprinės, penalai, gertuvės"]}
+],"p":[]}/*CATALOG_END*/;
+</script>
+<script src="catalog-mr.js"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=c=>(c/100).toFixed(2).replace(".",",")+" €";
+const eurN=n=>eur(Math.round(n*100));
+/* paieška be lietuviškų raidžių: „deli“ randa „dėlionė“ */
+const fold=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const MAIL="info@mazyliorojus.lt";
+const SOON="Užsakymai bus priimami netrukus – parašykite "+MAIL;
+const BASE=window.CATALOG||{cats:[],p:[]};
+const CATS=BASE.cats||[];
+/* sujungiamos bazinio katalogo ir catalog-mr.js prekės (tas pats raktas k – tik pirmoji) */
+const P=[];
+(function(){const seen=new Set();[].concat(BASE.p||[],(window.CATALOG_MR&&window.CATALOG_MR.p)||[]).forEach(p=>{
+  if(!p||!p.k||seen.has(p.k)||!Array.isArray(p.v)||!p.v.length||!p.lt||!p.lt.n)return;
+  p.c=(Array.isArray(p.c)?p.c:[]).filter(c=>CATS[c]);seen.add(p.k);P.push(p)})})();
+/* variantas: [SKU, pavadinimas, kaina su PVM, žymė ''|'out', nuotraukos indeksas] */
+const vSku=v=>String(v[0]),vLab=v=>String(v[1]||""),vPrice=v=>+v[2]||0,vOut=v=>v[3]==="out"||!(+v[2]>0),vPh=v=>+v[4]||0;
+const BY_SKU=new Map();P.forEach((p,i)=>p.v.forEach((v,j)=>BY_SKU.set(vSku(v),{i,j})));
+const BY_KEY=new Map(P.map((p,i)=>[p.k,i]));
+const minPrice=p=>{const a=p.v.filter(v=>!vOut(v)).map(vPrice);return a.length?Math.min(...a):vPrice(p.v[0])};
+const avail=p=>p.v.some(v=>!vOut(v));
+
+/* ---------- amžius ----------
+   amz: „0 mėn.+“, „18 mėn.+“, „3+“, „2+“, „nuo 3 metų“ → mėnesiais. Jei amz tuščias, amžius imamas iš įspėjimo
+   („Netinka vaikams iki 3 metų“ → nuo 3 m.). Visiškai nenurodytas amžius – prekė rodoma tik „Visi“, „3–5 m.“ ir „6–10 m.“.
+   Prekė rodoma savo amžiaus grupėje ir kitoje (vyresnėje) grupėje: „3+“ → 3–5 m. ir 6–10 m. */
+function ageMo(a){a=String(a||"").toLowerCase();if(!a.trim())return null;let m=/(\d+)\s*mėn/.exec(a);if(m)return +m[1];m=/(\d+)/.exec(a);return m?+m[1]*12:null}
+function ageIsp(isp){for(const x of isp||[]){const m=/iki\s+(\d{1,2})\s*(metų|m\.|mėn)/i.exec(String(x));if(m)return /mėn/i.test(m[2])?+m[1]:+m[1]*12}return null}
+function ageTxt(m){if(m==null)return"";return m===0?"nuo gimimo":m%12===0?"nuo "+m/12+" m.":"nuo "+m+" mėn."}
+const AGES=[["Visi",null,null],["0–12 mėn.",0,12],["1–2 m.",12,36],["3–5 m.",36,72],["6–10 m.",72,132],["10+ m.",132,1e9]];
+const AGE_UNKNOWN=[3,4]; /* nenurodyto amžiaus prekės – tik šiose grupėse (ne kūdikiams) */
+function ageGroup(m){for(let i=1;i<AGES.length;i++)if(m>=AGES[i][1]&&m<AGES[i][2])return i;return AGES.length-1}
+P.forEach((p,i)=>{p._i=i;p._am=ageMo(p.amz);if(p._am==null)p._am=ageIsp(p.isp);p._ag=p._am==null?-1:ageGroup(p._am);
+  p._s=fold([p.lt.n,p.mf,p.ean,(p.lt.s||[]).join(" "),p.lt.a,p.v.map(v=>vSku(v)+" "+vLab(v)).join(" ")].join(" "))});
+function ageOk(p,g){if(!g)return true;if(p._ag<0)return AGE_UNKNOWN.includes(g);return p._ag===g||(p._ag>0&&p._ag===g-1)}
+const BRANDS=[...new Set(P.map(p=>p.mf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"lt"));
+
+/* ---------- būtina saugykla ---------- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- krepšelis (localStorage: {SKU: kiekis}) ---------- */
+const CART_K="mr_cart";
+const cart=new Map();
+try{const o=JSON.parse(store.get(CART_K)||"{}");Object.keys(o).forEach(k=>{const q=Math.floor(+o[k]);if(BY_SKU.has(k)&&q>0)cart.set(k,Math.min(q,99))})}catch(e){}
+function saveCart(){store.set(CART_K,JSON.stringify(Object.fromEntries(cart)));paintCount()}
+function setQty(sku,q){q=Math.max(0,Math.min(99,Math.floor(+q)||0));if(q)cart.set(sku,q);else cart.delete(sku);saveCart();if($("#cartDlg").open)renderCart()}
+function cartCount(){return cartLines().reduce((n,l)=>n+l.qty,0)}
+function paintCount(){const n=cartCount();$("#cartN").textContent=n;$("#cartBtn").setAttribute("aria-label","Krepšelis, prekių: "+n)}
+function cartLines(){
+  const out=[];cart.forEach((q,sku)=>{const r=BY_SKU.get(sku);if(!r)return;const p=P[r.i],v=p.v[r.j];if(vOut(v))return;
+    out.push({sku,qty:q,p,v,name:p.lt.n+(vLab(v)?", "+vLab(v):""),cents:Math.round(vPrice(v)*100)})});
+  return out;
+}
+
+/* ---------- dialogai ---------- */
+let lastFocus=null;
+function openDlg(d){if(d.open)return;lastFocus=document.activeElement;d.showModal();d.scrollTop=0}
+function closeDlg(d,keepFocus){if(!d.open)return;d.close();if(!keepFocus&&lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+document.querySelectorAll("dialog").forEach(d=>{
+  d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))closeDlg(d)});
+});
+let toastT=0;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2400)}
+
+/* ---------- SEO: title, description, canonical pagal atidarytą prekę / kategoriją ---------- */
+const SITE="https://mazyliorojus.lt/";
+const SEO0={t:document.title,d:(document.querySelector('meta[name="description"]')||{}).content||""};
+function metaSet(sel,attr,val){const e=document.querySelector(sel);if(e)e.setAttribute(attr,val)}
+function seo(t,d,url){
+  document.title=t;metaSet('meta[name="description"]',"content",d);metaSet('link[rel="canonical"]',"href",url);
+  metaSet('meta[property="og:title"]',"content",t);metaSet('meta[property="og:url"]',"content",url);
+}
+function cut(t,n){t=String(t||"").replace(/\s+/g," ").trim();if(t.length<=n)return t;t=t.slice(0,n-1);const i=t.lastIndexOf(" ");return(i>n*.6?t.slice(0,i):t).replace(/[\s,.;:–-]+$/,"")+"…"}
+function seoList(){
+  if(st.cat>=0){const c=CATS[st.cat].lt;seo(c[0]+" – Mažylio rojus",cut(c[0]+": "+c[1]+". Vaikų prekių el. parduotuvė Mažylio rojus – pristatymas į paštomatą 3,49 € arba kurjeriu 5,99 € visoje Lietuvoje.",160),SITE+"?k="+st.cat)}
+  else seo(SEO0.t,SEO0.d,SITE);
+}
+function seoProduct(p){seo(cut(p.lt.n,70)+" – Mažylio rojus",cut(p.lt.a||((p.mf?p.mf+" – ":"")+p.lt.n),160),SITE+"?p="+encodeURIComponent(p.k))}
+
+/* ---------- filtrai ir sąrašas ---------- */
+const PAGE=48;
+const st={cat:-1,age:0,brand:"",stock:false,q:"",sort:"rec",n:PAGE};
+function matches(p,skipCat){
+  if(!skipCat&&st.cat>=0&&!p.c.includes(st.cat))return false;
+  if(!ageOk(p,st.age))return false;
+  if(st.brand&&p.mf!==st.brand)return false;
+  if(st.stock&&!avail(p))return false;
+  if(st.q){const w=fold(st.q).split(/\s+/).filter(Boolean);if(!w.every(x=>p._s.includes(x)))return false}
+  return true;
+}
+function renderTiles(){
+  const cnt=CATS.map(()=>0);
+  P.forEach(p=>{if(!matches(p,true))return;new Set(p.c).forEach(c=>{if(cnt[c]!=null)cnt[c]++})});
+  $("#tiles").innerHTML=CATS.map((c,i)=>`<li><button class="tile t${i}" type="button" data-cat="${i}" aria-pressed="${st.cat===i}" title="${esc(c.lt[1])}"${!cnt[i]&&st.cat!==i?" disabled":""}>
+    <span class="ic"><svg width="40" height="40" aria-hidden="true"><use href="#c-${esc(c.i)}"/></svg></span><b>${esc(c.lt[0])}</b><small>${cnt[i]} ${plural(cnt[i],"prekė","prekės","prekių")}</small></button></li>`).join("");
+}
+function renderAges(){$("#ages").innerHTML=`<span class="lb">Amžius</span>`+AGES.map((a,i)=>`<button class="chip" type="button" data-age="${i}" aria-pressed="${st.age===i}">${esc(a[0])}</button>`).join("")}
+function renderBrands(){$("#brand").innerHTML=`<option value="">Visi</option>`+BRANDS.map(b=>`<option${b===st.brand?" selected":""}>${esc(b)}</option>`).join("")}
+function sorted(list){
+  const a=list.slice();
+  if(st.sort==="asc")a.sort((x,y)=>minPrice(x)-minPrice(y));
+  else if(st.sort==="desc")a.sort((x,y)=>minPrice(y)-minPrice(x));
+  else if(st.sort==="az")a.sort((x,y)=>x.lt.n.localeCompare(y.lt.n,"lt"));
+  else a.sort((x,y)=>(avail(y)-avail(x))||((x.r||2)-(y.r||2))||(x._i-y._i));
+  return a;
+}
+const FROM={LT:["Siunčiama iš Lietuvos","1–3"],PL:["Siunčiama iš Lenkijos","3–5"]};
+function shipTxt(p){const d=p.d||{},f=FROM[d.from]||["Siunčiama iš tiekėjo sandėlio",""];const days=d.days||f[1];return f[0]+(days?` (${days} d. d.)`:"")}
+function card(p){
+  const i=p._i,v0=p.v.find(v=>!vOut(v))||p.v[0],multi=p.v.length>1,ok=avail(p),age=ageTxt(p._am),pl=(p.d||{}).from==="PL";
+  const from=new Set(p.v.filter(v=>!vOut(v)).map(vPrice)).size>1;
+  return `<article class="card">
+  <button class="ph" type="button" data-open="${i}" aria-label="${esc(p.lt.n)}"><img src="${esc(p.img||(p.ph||[])[0]||"favicon.svg")}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="300" onerror="this.onerror=null;this.src='favicon.svg'">${age?`<span class="badge">${esc(age)}</span>`:""}</button>
+  <div class="bd"><span class="mf">${esc(p.mf||"")}</span><h3><button type="button" data-open="${i}">${esc(p.lt.n)}</button></h3>
+  <span class="sh"><i class="${pl?"pl":""}"></i>${esc(shipTxt(p))}${p.b?" · tik kurjeriu":""}</span>
+  <div class="ft"><span class="price">${from?"nuo ":""}${eurN(minPrice(p))}</span>${ok?(multi?`<button class="add" type="button" data-open="${i}">Rinktis</button>`:`<button class="add" type="button" data-add="${esc(vSku(v0))}" aria-label="Į krepšelį: ${esc(p.lt.n)}">Į krepšelį</button>`):`<button class="add" type="button" disabled>Nėra</button>`}</div></div></article>`;
+}
+function plural(n,a,b,c){const t=n%10,h=n%100;return t===1&&h!==11?a:(t===0||(h>10&&h<20))?c:b}
+function render(){
+  renderTiles();renderAges();
+  const list=sorted(P.filter(p=>matches(p)));
+  const shown=list.slice(0,st.n);
+  $("#resT").textContent=st.cat>=0?CATS[st.cat].lt[0]:(st.q?"Paieškos rezultatai":"Visos prekės");
+  const any=st.cat>=0||st.age||st.brand||st.stock||st.q;
+  $("#clrBox").innerHTML=any?`<button class="clr" type="button" id="resetF">Rodyti visas prekes</button>`:"";
+  $("#grid").innerHTML=shown.length?shown.map(card).join(""):`<div class="empty"><p><b>Nieko nerasta${st.q?" pagal „"+esc(st.q)+"“":""}.</b></p><p>Pabandykite trumpesnį žodį, kitą kategoriją, amžių ar prekės ženklą.</p><button class="add" type="button" id="resetF2">Rodyti visas prekes</button></div>`;
+  $("#count").textContent=list.length?`Rodoma ${shown.length} iš ${list.length} ${plural(list.length,"prekės","prekių","prekių")}`+(AGE_UNKNOWN.includes(st.age)&&list.some(p=>p._ag<0)?". Prekės, kurių amžiaus gamintojas nenurodė, rodomos grupėse „3–5 m.“ ir „6–10 m.“.":""):"";
+  $("#more").hidden=shown.length>=list.length;
+  const u=new URL(location.href);
+  if(st.cat>=0)u.searchParams.set("k",st.cat);else u.searchParams.delete("k");
+  if(st.q)u.searchParams.set("q",st.q);else u.searchParams.delete("q");
+  history.replaceState(history.state,"",u.pathname+u.search+u.hash);
+  if(!$("#pdDlg").open)seoList();
+}
+function reset(){st.cat=-1;st.age=0;st.brand="";st.stock=false;st.q="";st.n=PAGE;$("#q").value="";$("#stock").checked=false;renderBrands();render()}
+function toResults(){const r=$("#prekes");if(!r)return;const t=r.getBoundingClientRect().top;if(t<0||t>innerHeight*.6)r.scrollIntoView({block:"start"})}
+$("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b||b.disabled)return;const c=+b.dataset.cat;st.cat=st.cat===c?-1:c;st.n=PAGE;render();toResults()});
+$("#ages").addEventListener("click",e=>{const b=e.target.closest("[data-age]");if(!b)return;st.age=+b.dataset.age;st.n=PAGE;render()});
+$("#brand").addEventListener("change",e=>{st.brand=e.target.value;st.n=PAGE;render()});
+$("#stock").addEventListener("change",e=>{st.stock=e.target.checked;st.n=PAGE;render()});
+$("#sort").addEventListener("change",e=>{st.sort=e.target.value;render()});
+let qT=0;$("#q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{st.q=e.target.value.trim().slice(0,60);st.n=PAGE;render()},180)});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){clearTimeout(qT);st.q=e.target.value.trim().slice(0,60);st.n=PAGE;render();toResults()}});
+$("#more").addEventListener("click",()=>{st.n+=PAGE;render()});
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o&&!o.closest("dialog")){openProduct(+o.dataset.open);return}
+  const a=e.target.closest("[data-add]");if(a&&!a.closest("dialog")){addToCart(a.dataset.add,1);return}
+  const f=e.target.closest("[data-info]");if(f){e.preventDefault();const d=f.closest("dialog");if(d)closeDlg(d,true);openInfo(f.dataset.info);return}
+  if(e.target.id==="resetF"||e.target.id==="resetF2")reset();
+});
+function addToCart(sku,q){const r=BY_SKU.get(sku);if(!r||vOut(P[r.i].v[r.j]))return;setQty(sku,(cart.get(sku)||0)+q);toast("Įdėta į krepšelį")}
+
+/* ---------- prekės langas (galerija, amžius, įspėjimai, GPSR, iš kur siunčiama) ---------- */
+let cur=null;
+function phList(p){const a=(p.ph&&p.ph.length?p.ph:[p.img]).filter(Boolean);return a.length?a:["favicon.svg"]}
+function kg(w){return (Math.round(w/100)/10).toString().replace(".",",")+" kg"}
+function openProduct(i){
+  const p=P[i];if(!p)return;
+  const ph=phList(p),vi=Math.max(0,p.v.findIndex(v=>!vOut(v)));
+  cur={i,j:vi,ph:Math.max(0,Math.min(vPh(p.v[vi]),ph.length-1)),qty:1};
+  $("#pdT").textContent=p.lt.n;
+  paintProduct();
+  openDlg($("#pdDlg"));
+  const u=new URL(location.href);u.searchParams.set("p",p.k);history.replaceState(history.state,"",u.pathname+u.search);
+  seoProduct(p);
+}
+function contact(e){e=String(e||"").trim();if(!e)return"";
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return `<a href="mailto:${esc(e)}">${esc(e)}</a>`;
+  const u=/^https?:\/\//i.test(e)?e:/^[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(e)?"https://"+e:"";
+  return u?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(e)}</a>`:esc(e)}
+function paintProduct(){
+  const p=P[cur.i],v=p.v[cur.j],ph=phList(p),ok=!vOut(v);
+  const g=p.gpsr||{},d=p.d||{},age=ageTxt(p._am),pl=d.from==="PL";
+  const facts=[["Amžius",age||"Gamintojas nenurodė"]];
+  if(p.mf)facts.push(["Prekės ženklas",p.mf]);
+  if(p.ean)facts.push(["EAN",p.ean]);
+  if(p.dims)facts.push(["Matmenys",p.dims]);
+  if(+p.w>0)facts.push(["Svoris",kg(+p.w)]);
+  facts.push(["Prekės kodas",vSku(v)]);
+  $("#pdB").innerHTML=`<div class="pd">
+  <div class="gal"><div class="main"><img src="${esc(ph[cur.ph]||"")}" alt="${esc(p.lt.n)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='favicon.svg'"></div>
+   ${ph.length>1?`<div class="thumbs">${ph.map((u,k)=>`<button type="button" data-ph="${k}" aria-label="Nuotrauka ${k+1}" aria-current="${k===cur.ph}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`:""}</div>
+  <div>
+   ${p.mf?`<div class="mfb">${esc(p.mf)}</div>`:""}
+   <div class="price">${eurN(vPrice(v))}</div><div class="vat">Kaina su 21 % PVM. Pristatymas: paštomatas 3,49 €, kurjeris 5,99 €.</div>
+   ${p.v.length>1?`<label class="vsel">${esc(p.lt.vl||"Pasirinkite")}<select id="pdV">${p.v.map((x,k)=>`<option value="${k}"${k===cur.j?" selected":""}${vOut(x)?" disabled":""}>${esc(vLab(x)||vSku(x))} – ${eurN(vPrice(x))}${vOut(x)?" (nėra)":""}</option>`).join("")}</select></label>`:""}
+   <div class="buy">${ok?`<span class="qty"><button type="button" data-q="-1" aria-label="Mažinti kiekį">−</button><input id="pdQ" inputmode="numeric" value="${cur.qty}" aria-label="Kiekis"><button type="button" data-q="1" aria-label="Didinti kiekį">+</button></span><button class="add" type="button" id="pdAdd">Į krepšelį</button>`:`<button class="add" type="button" disabled>Šiuo metu nėra</button>`}</div>
+   <div class="ship${pl?" pl":""}"><svg width="22" height="22" aria-hidden="true"><use href="#i-truck"/></svg><div>${esc(shipTxt(p))}<small>${p.b?"Didelė prekė – pristatome tik kurjeriu (5,99 €).":"Į paštomatą 3,49 € arba kurjeriu 5,99 €."}</small></div></div>
+   ${p.isp&&p.isp.length?`<div class="warn" role="note"><h3><svg width="20" height="20" aria-hidden="true"><use href="#i-warn"/></svg>Įspėjimai</h3><ul>${p.isp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+   <ul class="facts">${facts.map(f=>`<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("")}</ul>
+  </div></div>
+  <div class="pdS">
+  ${p.lt.a?`<h3>Aprašymas</h3><p class="desc">${esc(p.lt.a)}</p>`:""}
+  ${p.lt.s&&p.lt.s.length?`<h3>Savybės</h3><ul class="specs">${p.lt.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+  <div class="gpsr"><h3>Gamintojas / atsakingas asmuo ES</h3><p>${esc(g.n||"–")}${g.a?"<br>"+esc(g.a):""}${g.e?"<br>"+contact(g.e):""}</p>
+  <p>Pardavėjas: MB „Baltgate“, Šilutės pl. 35G-36, LT-94105 Klaipėda, <a href="mailto:${MAIL}">${MAIL}</a>.</p></div></div>`;
+}
+$("#pdB").addEventListener("click",e=>{
+  const t=e.target.closest("[data-ph],[data-q],#pdAdd");if(!t)return;
+  if(t.dataset.ph!=null){cur.ph=+t.dataset.ph;paintProduct();return}
+  if(t.dataset.q!=null){cur.qty=Math.max(1,Math.min(99,cur.qty+(+t.dataset.q)));const q=$("#pdQ");if(q)q.value=cur.qty;return}
+  if(t.id==="pdAdd"){const p=P[cur.i];addToCart(vSku(p.v[cur.j]),cur.qty);closeDlg($("#pdDlg"),true);openCart()}
+});
+$("#pdB").addEventListener("change",e=>{
+  if(e.target.id==="pdV"){cur.j=+e.target.value;const p=P[cur.i],k=vPh(p.v[cur.j]);if(k&&k<phList(p).length)cur.ph=k;paintProduct()}
+  if(e.target.id==="pdQ"){cur.qty=Math.max(1,Math.min(99,Math.floor(+e.target.value)||1));e.target.value=cur.qty}
+});
+$("#pdDlg").addEventListener("close",()=>{const u=new URL(location.href);if(u.searchParams.has("p")){u.searchParams.delete("p");history.replaceState(history.state,"",u.pathname+u.search)}seoList()});
+
+/* ---------- krepšelio langas ---------- */
+function renderCart(){
+  const ls=cartLines();
+  if(!ls.length){$("#cartB").innerHTML=`<p><b>Krepšelis tuščias.</b></p><p class="note">Pridėkite prekių iš katalogo – jos atsiras čia.</p><button class="cta ghost" type="button" data-close>Į katalogą</button>`;return}
+  const tot=ls.reduce((s,l)=>s+l.cents*l.qty,0);
+  const froms=new Set(ls.map(l=>(l.p.d||{}).from||"LT")),bulky=ls.some(l=>l.p.b);
+  $("#cartB").innerHTML=`<ul class="lines">${ls.map(l=>`<li class="line"><img src="${esc(l.p.img||"favicon.svg")}" alt="" referrerpolicy="no-referrer" loading="lazy">
+   <div><div class="nm">${esc(l.name)}</div><div class="sm">${eur(l.cents)} už vnt. · ${esc(shipTxt(l.p))}</div></div>
+   <div class="rt"><span class="qty"><button type="button" data-cq="${esc(l.sku)}" data-d="-1" aria-label="Mažinti kiekį">−</button><input value="${l.qty}" data-ci="${esc(l.sku)}" inputmode="numeric" aria-label="Kiekis"><button type="button" data-cq="${esc(l.sku)}" data-d="1" aria-label="Didinti kiekį">+</button></span>
+   <b>${eur(l.cents*l.qty)}</b><button class="rm" type="button" data-rm="${esc(l.sku)}">Pašalinti</button></div></li>`).join("")}</ul>
+   <div class="sum"><span>Prekių suma</span><span>${eur(tot)}</span></div>
+   <p class="note">Kainos galutinės, su 21 % PVM. Pristatymas: paštomatas 3,49 €, kurjeris 5,99 € – pasirinksite užsakymo formoje. Nuolaidos kodą galėsite įvesti užsakymo formoje.</p>
+   ${froms.size>1?`<p class="note">Prekės siunčiamos iš skirtingų tiekėjų sandėlių, todėl gali atkeliauti keliomis siuntomis. Pristatymo kainą mokate vieną kartą.</p>`:""}
+   ${bulky?`<p class="note">Krepšelyje yra didelė prekė – užsakymą pristatysime tik kurjeriu.</p>`:""}
+   <button class="cta" type="button" id="toCheckout">Pereiti prie užsakymo</button>`;
+}
+function openCart(){renderCart();openDlg($("#cartDlg"))}
+$("#cartBtn").addEventListener("click",openCart);
+$("#cartB").addEventListener("click",e=>{
+  const a=e.target.closest("[data-cq]");if(a){const s=a.dataset.cq;setQty(s,(cart.get(s)||0)+(+a.dataset.d));return}
+  const r=e.target.closest("[data-rm]");if(r){setQty(r.dataset.rm,0);return}
+  if(e.target.id==="toCheckout"){
+    if(window.MRcheckout){closeDlg($("#cartDlg"),true);window.MRcheckout.open()}
+    else toast(SOON);
+  }
+});
+$("#cartB").addEventListener("change",e=>{const s=e.target.dataset.ci;if(s)setQty(s,e.target.value)});
+
+/* ---------- teisinė informacija ---------- */
+const SELLER="MB „Baltgate“, įmonės kodas 308175773, PVM mokėtojo kodas LT100021207211, buveinė: Šilutės pl. 35G-36, LT-94105 Klaipėda, Lietuva. El. paštas: "+MAIL+". Telefonas: +370 674 35027.";
+const WFORM=["Kam: MB „Baltgate“, Šilutės pl. 35G-36, LT-94105 Klaipėda, Lietuva, el. paštas "+MAIL,
+  "Aš pranešu, kad atsisakau šios sutarties dėl šių prekių pirkimo: [prekės pavadinimas, kiekis]",
+  "Užsakymo numeris: [...]","Užsakymo data: [...]   Prekių gavimo data: [...]",
+  "Vartotojo vardas ir pavardė: [...]","Vartotojo adresas: [...]",
+  "Banko sąskaita pinigams grąžinti (jei mokėjote pavedimu): [...]",
+  "Vartotojo parašas (tik jei forma teikiama popieriuje): [...]","Data: [...]"];
+const INFO={
+ pristatymas:{t:"Pristatymas ir apmokėjimas",sec:[
+  ["Pristatymo būdai ir kainos","li",["Pristatome tik Lietuvoje.","Į paštomatą (Omniva, DPD, Venipak, LP Express) – 3,49 €.","Kurjeriu iki durų – 5,99 €.","Pristatymo kainą moka pirkėjas. Galutinę kainą matysite užsakymo formoje prieš patvirtindami užsakymą.","Didelės prekės į paštomatą netelpa – jas pristatome tik kurjeriu (tai pažymėta prie prekės)."]],
+  ["Pristatymo terminai","li",["Prekes siunčia mūsų tiekėjai tiesiai jums.","Iš tiekėjų sandėlių Lietuvoje – paprastai per 1–3 darbo dienas.","Iš tiekėjų sandėlių Lenkijoje – paprastai per 3–5 darbo dienas.","Terminas skaičiuojamas nuo apmokėjimo gavimo ir nurodytas prie kiekvienos prekės."]],
+  ["Kelios siuntos","p",["Mūsų prekes siunčia keli tiekėjai, todėl užsakymas su prekėmis iš skirtingų sandėlių gali atkeliauti keliomis siuntomis ir skirtingu laiku. Pristatymo kainą mokate vieną kartą – už visą užsakymą."]],
+  ["Apmokėjimas","li",["Internetu – kortele, Apple Pay, Google Pay arba Revolut Pay. Mokėjimus apdoroja Stripe.","Bankiniu pavedimu – mokėjimo duomenis parodysime pateikus užsakymą ir atsiųsime el. paštu.","Kainos nurodytos eurais ir yra galutinės, su 21 % PVM."]]],
+  note:"Klausimų? Rašykite "+MAIL+" arba skambinkite +370 674 35027."},
+ taisykles:{t:"Pirkimo–pardavimo taisyklės",sec:[
+  ["1. Pardavėjas","p",["Prekes parduoda "+SELLER+" Parduotuvės pavadinimas – „Mažylio rojus“ (mazyliorojus.lt)."]],
+  ["2. Taikymas","p",["Šios taisyklės taikomos prekių pirkimui el. parduotuvėje mazyliorojus.lt. Pateikdami užsakymą patvirtinate, kad su jomis susipažinote ir sutinkate. Pirkti gali veiksnūs asmenys nuo 18 metų."]],
+  ["3. Sutarties sudarymas","p",["Pateikdami užsakymą pateikiate pasiūlymą sudaryti prekių pirkimo–pardavimo sutartį. Po užsakymo gausite užsakymo numerį ir patvirtinimą el. paštu. Mokant internetu per Stripe (kortele, Apple Pay, Google Pay arba Revolut Pay), sutartis sudaroma po sėkmingo mokėjimo. Mokant bankiniu pavedimu, sutartis sudaroma, kai el. paštu patvirtiname užsakymą; patvirtinime bus mokėjimo duomenys."]],
+  ["4. Kainos","li",["Kainos nurodytos eurais. Tai galutinės kainos su 21 % PVM.","Pristatymo kaina rodoma atskirai, prieš patvirtinant užsakymą: paštomatas – 3,49 €, kurjeris – 5,99 €. Pristatymo kainą moka pirkėjas.","Mažiausios užsakymo sumos nėra."]],
+  ["5. Nuolaidos kodai","p",["Nuolaidos kodą galima įvesti užsakymo formoje. Nuolaida pritaikoma, jei kodas galioja ir tenkinamos jo sąlygos (pvz., galiojimo laikas, mažiausia prekių suma); pritaikytą nuolaidą matysite prieš pateikdami užsakymą. Vienam užsakymui taikomas vienas kodas; kodai nekeičiami į pinigus."]],
+  ["6. Apmokėjimas","li",["Bankiniu pavedimu. Mokėjimo duomenis parodysime pateikus užsakymą ir atsiųsime el. paštu.","Internetu per Stripe – kortele, Apple Pay, Google Pay arba Revolut Pay. Mokėjimo duomenis (pvz., kortelės numerį) įvedate Stripe mokėjimo puslapyje; mes jų negauname. Mokėjimus apdoroja Stripe Payments Europe, Limited (Airija).","Prekes išsiunčiame gavę apmokėjimą."]],
+  ["7. Pristatymas","p",["Pristatome tik Lietuvoje: į Omniva, DPD, Venipak ar LP Express paštomatą arba kurjeriu į namus. Didelės prekės į paštomatą netelpa – jas pristatome tik kurjeriu. Prekes siunčia mūsų tiekėjai tiesiai jums: iš sandėlių Lietuvoje – paprastai per 1–3 darbo dienas, iš Lenkijos – per 3–5 darbo dienas nuo apmokėjimo gavimo (terminas nurodytas prie prekės). Užsakymas gali atkeliauti keliomis siuntomis; pristatymo kainą mokate vieną kartą. Už visą užsakymą atsakingas pardavėjas MB „Baltgate“.","Gavę siuntą, patikrinkite pakuotę. Jei ji pažeista arba prekė sugadinta, per kelias dienas parašykite "+MAIL+" ir atsiųskite nuotraukų."]],
+  ["8. Atsisakymo teisė (14 dienų)","p",["Per 14 dienų nuo prekių gavimo galite atsisakyti sutarties be jokios priežasties. Kaip tai padaryti – žr. „Grąžinimas ir atsisakymo forma“. Tiesiogines grąžinimo siuntos išlaidas apmoka pirkėjas."]],
+  ["9. Garantija ir prekių sauga","p",["Prekėms taikoma įstatymų nustatyta 2 metų atitikties garantija. Jei prekė neatitinka sutarties, galite reikalauti ją pataisyti ar pakeisti; jei to padaryti neįmanoma ar nepavyksta – sumažinti kainą arba nutraukti sutartį. Prieš naudodami žaislą perskaitykite prie prekės ir ant pakuotės pateiktus įspėjimus ir laikykitės nurodyto amžiaus."]],
+  ["10. Prekių prieinamumas ir kainų klaidos","p",["Prekių likučiai keičiasi, nes prekes siunčia mūsų tiekėjai. Jei po užsakymo paaiškėja, kad prekės nėra, pranešime el. paštu ir už ją sumokėtus pinigus grąžinsime nedelsdami, ne vėliau kaip per 14 dienų. Jei prekės kaina akivaizdžiai klaidinga, prieš išsiųsdami prekę apie tai pranešime ir pasiūlysime teisingą kainą arba grąžinsime visą sumokėtą sumą."]],
+  ["11. Pretenzijos ir ginčai","p",["Pirmiausia rašykite mums: "+MAIL+" – atsakysime per 14 dienų. Vartojimo ginčus ne teismo tvarka nagrinėja Valstybinė vartotojų teisių apsaugos tarnyba (Vilniaus g. 25, LT-01402 Vilnius, www.vvtat.lt)."]],
+  ["12. Atsakomybė ir nenugalima jėga","p",["Jei įvykis, kurio negalėjome numatyti ar išvengti, trukdo pristatyti prekes, terminai pratęsiami tiek, kiek reikia; jei prekių pristatyti negalime, grąžinsime sumokėtus pinigus. Mūsų atsakomybė neribojama tiek, kiek to neleidžia įstatymai."]],
+  ["13. Intelektinė nuosavybė","p",["Svetainės tekstai, logotipas ir dizainas priklauso MB „Baltgate“. Prekių nuotraukos ir aprašymai priklauso jų teisių turėtojams (tiekėjams, gamintojams). Prekių ženklai priklauso jų savininkams ir minimi tik prekei identifikuoti."]],
+  ["14. Taikoma teisė ir taisyklių keitimas","p",["Taikoma Lietuvos Respublikos teisė. Šios taisyklės neriboja jūsų, kaip vartotojo, įstatymais suteiktų teisių. Taisykles galime keisti; jūsų užsakymui taikomos taisyklės, galiojusios jį pateikiant."]]]},
+ privatumas:{t:"Privatumo politika",sec:[
+  ["1. Duomenų valdytojas","p",["MB „Baltgate“, įmonės kodas 308175773, Šilutės pl. 35G-36, LT-94105 Klaipėda, Lietuva. El. paštas: "+MAIL+". Telefonas: +370 674 35027."]],
+  ["2. Kokius duomenis tvarkome","li",["Užsakymo duomenys: vardas ir pavardė, el. paštas, telefonas.","Pristatymo duomenys: adresas, miestas, pašto kodas arba pasirinktas paštomatas; pastaba, jei ją parašėte.","Užsakymo turinys: prekės, kiekiai, kainos, nuolaidos kodas, pristatymo ir mokėjimo būdas.","Mokėjimo duomenys (jei mokate internetu per Stripe): užsakymo numeris, Stripe mokėjimo identifikatoriai, suma, data ir būsena. Mokėjimo kortelės numerio negauname ir nesaugome.","Susirašinėjimas: jūsų laiškai ir mūsų atsakymai, atsisakymo pranešimai.","Techniniai duomenys: apsaugai nuo piktnaudžiavimo užsakymų programa trumpai saugo IP adresą ir užklausų skaičių."]],
+  ["3. Tikslai ir teisiniai pagrindai","li",["Užsakymui priimti, apmokėjimui patikrinti, prekei išsiųsti ir apie siuntą pranešti – sutarties vykdymas (BDAR 6 str. 1 d. b punktas).","Sąskaitoms ir apskaitai – teisinė prievolė (BDAR 6 str. 1 d. c punktas).","Atsisakymo pranešimams, garantijai ir pretenzijoms – teisinė prievolė ir sutarties vykdymas.","Apsauga nuo piktnaudžiavimo ir svetainės saugumas – mūsų teisėtas interesas (BDAR 6 str. 1 d. f punktas).","Reklaminių el. laiškų nesiunčiame."]],
+  ["4. Kam perduodame duomenis","li",["Siuntų vežėjams (Omniva, DPD, Venipak, LP Express) – vardas, telefonas, el. paštas, adresas arba paštomatas, kad galėtų pristatyti prekę.","Tiekėjams, kurie siunčia prekę tiesiai jums (Lietuvoje ir Lenkijoje), – tik siuntai reikalingi duomenys: vardas, adresas arba paštomatas, telefonas.","Mokėjimų paslaugų teikėjui Stripe Payments Europe, Limited (Airija) – el. paštas, užsakymo numeris, suma. Mokant internetu Stripe tvarko ir mokėjimo duomenis; kai kuriais atvejais Stripe yra savarankiškas duomenų valdytojas (stripe.com/privacy).","El. laiškų siuntimo paslaugų teikėjui Brevo (Prancūzija) – el. paštas, vardas ir užsakymo laiškų turinys (užsakymo patvirtinimai, mokėjimo ir siuntos pranešimai).","Serverių paslaugų teikėjui Cherry Servers (Lietuva) – jo serveriuose veikia užsakymų programa ir saugomi užsakymų duomenys.","Svetainės talpinimo paslaugų teikėjui GitHub, Inc. (JAV) – svetainės puslapiai pateikiami per GitHub Pages; teikėjas mato techninius užklausos duomenis (IP adresą, naršyklę).","Valstybės institucijoms – tik kai to reikalauja įstatymai."]],
+  ["5. Išoriniai ištekliai puslapyje","li",["Prekių nuotraukos įkeliamos iš tiekėjų svetainių, todėl atidarius puslapį jūsų naršyklė kreipiasi į tiekėjo serverį ir jis gali matyti jūsų IP adresą ir naršyklės duomenis.","Šriftai įkeliami iš Google Fonts (Google Ireland Limited) – Google gauna jūsų IP adresą ir naršyklės duomenis."]],
+  ["6. Perdavimas už ES / EEE ribų","p",["GitHub, Inc., Google ir Stripe duomenis gali perduoti į JAV pagal ES ir JAV duomenų apsaugos sistemą (EU–U.S. Data Privacy Framework) arba Europos Komisijos patvirtintas standartines sutarčių sąlygas."]],
+  ["7. Kiek laiko saugome","li",["Užsakymo, mokėjimo ir apskaitos duomenys – 10 metų (apskaitos reikalavimai).","Atsisakymo pranešimai ir pretenzijos – 3 metai.","Techniniai apsaugos duomenys (IP adresai) – tik trumpą laiką, kiek reikia apsaugai nuo piktnaudžiavimo."]],
+  ["8. Jūsų teisės","p",["Turite teisę susipažinti su savo duomenimis, juos ištaisyti arba ištrinti, apriboti jų tvarkymą, gauti juos perkeliamu formatu ir nesutikti, kad jie būtų tvarkomi teisėto intereso pagrindu. Rašykite "+MAIL+" – atsakysime ne vėliau kaip per 1 mėnesį. Skundą galite pateikti Valstybinei duomenų apsaugos inspekcijai (L. Sapiegos g. 17, LT-10312 Vilnius, vdai.lrv.lt)."]],
+  ["9. Slapukai ir naršyklės saugykla","li",["Analitikos, reklamos ir sekimo slapukų nenaudojame.","Naudojame tik būtiną naršyklės vietinę saugyklą (localStorage): „mr_cart“ – krepšelio turinys, „mr_ck“ – kad pranešimą apie saugyklą jau matėte. Šie duomenys lieka jūsų naršyklėje ir mums nesiunčiami, kol nepateikiate užsakymo.","Mokant internetu, sesijos saugykloje (sessionStorage) laikinai įsimenamas užsakymo numeris ir el. paštas, kad grįžus iš Stripe galėtume parodyti mokėjimo būseną.","Stripe mokėjimo puslapio slapukus reglamentuoja Stripe slapukų politika.","Saugyklą galite bet kada išvalyti naršyklės nustatymuose."]],
+  ["10. Ar duomenys privalomi?","p",["Vardas, el. paštas, telefonas ir pristatymo adresas ar paštomatas reikalingi užsakymui priimti ir pristatyti. Pastaba ir nuolaidos kodas – neprivalomi. Profiliavimo nevykdome ir automatizuotų sprendimų, turinčių teisinių pasekmių, nepriimame."]]]},
+ grazinimas:{t:"Grąžinimas ir atsisakymo forma",sec:[
+  ["1. Atsisakymo teisė – 14 dienų","p",["Per 14 dienų nuo dienos, kurią jūs (arba jūsų nurodytas asmuo, išskyrus vežėją) gavote prekes, galite atsisakyti sutarties be jokios priežasties. Jei užsakymas atkeliavo keliomis siuntomis, terminas skaičiuojamas nuo paskutinės prekės gavimo dienos."]],
+  ["2. Kaip pranešti","li",["Iki termino pabaigos parašykite el. paštu "+MAIL+" – nurodykite užsakymo numerį ir prekes, kurių atsisakote.","Galite naudoti žemiau pateiktą atsisakymo formą, tačiau tinka ir bet koks aiškus pareiškimas.","Gavę pranešimą, nedelsdami patvirtinsime jo gavimą ir atsiųsime grąžinimo adresą (prekes gali tekti grąžinti tiesiai tiekėjo sandėliui Lietuvoje arba Lenkijoje)."]],
+  ["3. Prekių grąžinimas","li",["Prekes grąžinkite ne vėliau kaip per 14 dienų nuo pranešimo apie atsisakymą.","Tiesiogines grąžinimo siuntos išlaidas apmoka pirkėjas.","Su preke galima elgtis tiek, kiek reikia jai įvertinti, kaip būtų galima parduotuvėje. Jei prekės vertė sumažėjo dėl kitokio naudojimo, gali tekti už tai atsakyti."]],
+  ["4. Pinigų grąžinimas","p",["Visus gautus mokėjimus, įskaitant pigiausio mūsų siūlomo pristatymo būdo kainą, grąžiname ne vėliau kaip per 14 dienų nuo pranešimo apie atsisakymą gavimo. Galime palaukti, kol gausime prekes arba pateiksite įrodymą, kad jas išsiuntėte – kas įvyks anksčiau. Pinigus grąžiname tuo pačiu mokėjimo būdu, kuriuo mokėjote, nebent aiškiai susitarsime kitaip; už grąžinimą mokesčio neimame."]],
+  ["5. Išimtys","p",["Atsisakymo teisė netaikoma įstatymų nustatytais atvejais, pvz., sandarioje pakuotėje pateiktoms prekėms, kurios dėl sveikatos apsaugos ar higienos priežasčių netinka grąžinti, jei pakuotė atplėšta po pristatymo (pvz., čiulptukai, kramtukai, buteliukų žinduliai)."]],
+  ["6. Nekokybiška prekė","p",["Jei prekė su trūkumais ar ne ta, kurią užsakėte, parašykite "+MAIL+" ir atsiųskite nuotraukų. Tokiu atveju grąžinimo išlaidas apmokame mes, o jūs galite rinktis prekės pataisymą, pakeitimą, kainos sumažinimą arba pinigų grąžinimą pagal įstatymus."]]],
+  form:true},
+};
+function openInfo(id){
+  const x=INFO[id];if(!x)return;
+  $("#infoT").textContent=x.t;
+  let h=x.sec.map(s=>`<h3>${esc(s[0])}</h3>`+(s[1]==="li"?`<ul>${s[2].map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:s[2].map(t=>`<p>${esc(t)}</p>`).join(""))).join("");
+  if(x.form){
+    const body=WFORM.join("\n");
+    h+=`<h3>Atsisakymo forma</h3><p>Užpildykite ir išsiųskite šią formą tik tuo atveju, jei norite atsisakyti sutarties.</p><div class="form">${WFORM.map(t=>`<p>${esc(t)}</p>`).join("")}</div>
+     <a class="cta" href="mailto:${MAIL}?subject=${encodeURIComponent("Sutarties atsisakymas")}&amp;body=${encodeURIComponent(body)}">Atsiųsti formą el. paštu</a>`;
+  }
+  if(x.note)h+=`<p class="note">${esc(x.note)}</p>`;
+  h+=`<p class="note">Pardavėjas: ${esc(SELLER)}</p><p class="note">Paskutinį kartą atnaujinta 2026-12-17.</p>`;
+  $("#infoB").innerHTML=h;
+  openDlg($("#infoDlg"));
+  const u=new URL(location.href);u.hash=id;history.replaceState(history.state,"",u.pathname+u.search+u.hash);
+}
+$("#infoDlg").addEventListener("close",()=>{if(location.hash&&INFO[location.hash.slice(1)])history.replaceState(history.state,"",location.pathname+location.search)});
+
+/* ---------- pranešimas apie saugyklą (tik būtina saugykla, sutikimo nereikia) ---------- */
+if(!store.get("mr_ck"))$("#ck").hidden=false;
+$("#ckOk").addEventListener("click",()=>{store.set("mr_ck","1");$("#ck").hidden=true});
+
+/* ---------- viešas API checkout.js failui ---------- */
+window.MR={P,API:window.SHOP_API,esc,eur,cart:()=>cart,setQty,lines:cartLines,openDlg,closeDlg,openCart,openInfo,toast,SOON,MAIL,bulkyInCart:()=>cartLines().some(l=>l.p.b)};
+
+/* ---------- pradžia: ?k=<kategorija>, ?p=<prekė>, ?q=<paieška>, #taisykles ir pan. ---------- */
+paintCount();renderBrands();
+const u=new URLSearchParams(location.search);
+const k=+u.get("k");if(u.has("k")&&CATS[k])st.cat=k;
+const q0=u.get("q");if(q0){st.q=q0.slice(0,60);$("#q").value=st.q}
+render();
+const pk=u.get("p");if(pk&&BY_KEY.has(pk))openProduct(BY_KEY.get(pk));
+const h=location.hash.slice(1);if(INFO[h])openInfo(h);
+if(!P.length)$("#grid").innerHTML=`<div class="empty"><p><b>Katalogas laikinai nepasiekiamas.</b></p><p>Atnaujinkite puslapį arba rašykite ${esc(MAIL)}.</p></div>`;
+})();
+</script>
+<script src="checkout.js" defer></script>
 </body>
 </html>
