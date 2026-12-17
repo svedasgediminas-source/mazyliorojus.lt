@@ -322,7 +322,7 @@ document.head.appendChild(wcss);
 const WT={open:"Atsisakyti sutarties čia",btn:"Patvirtinti sutarties atsisakymą",sending:"Siunčiama…",
   intro:"Užpildykite laukus ir paspauskite „Patvirtinti sutarties atsisakymą“. Gavimo numerį, datą ir laiką parodysime iš karto, o patvirtinimą atsiųsime Jūsų nurodytu el. paštu.",
   nameL:"Vardas ir pavardė",ordL:"Užsakymo numeris",emL:"El. paštas (tas pats, kuriuo pateikėte užsakymą)",itL:"Kurių prekių atsisakote",
-  all:"Viso užsakymo",some:"Tik šių prekių",listL:"Prekių kodai ir kiekiai",listP:"Kiekviena prekė naujoje eilutėje: prekės kodas × kiekis, pvz. ZU-4410 × 2. Be ženklo × kiekis – 1. Prekės kodą rasite užsakymo patvirtinimo laiške.",
+  all:"Viso užsakymo",some:"Tik šių prekių",listL:"Prekių kodai ir kiekiai",listP:"Kiekviena prekė naujoje eilutėje: prekės kodas × kiekis, pvz. ZU-4410 × 2. Jei kiekio nenurodote, laikoma 1 vnt. Prekės kodą rasite užsakymo patvirtinimo laiške.",
   noteL:"Pastaba (nebūtina, priežasties nurodyti nereikia)",
   notice:"Paspaudus „Patvirtinti sutarties atsisakymą“, atsisakoma sutarties dėl nurodytų prekių.",
   okT:"Pranešimą apie sutarties atsisakymą gavome",okNr:"Gavimo numeris",okAt:"Gavimo laikas",
@@ -334,8 +334,8 @@ const WT={open:"Atsisakyti sutarties čia",btn:"Patvirtinti sutarties atsisakym�
     any:"Nepavyko išsiųsti. Bandykite dar kartą arba rašykite "+MAIL+"."}};
 const WD_DOWN=MR.WD_DOWN||("Šiuo metu formą pasiekti nepavyko. Atsisakymą atsiųskite el. paštu "+MAIL+" – tai galioja lygiai taip pat.");
 const RET=MR.RETURN_ADDR||"MB „Baltgate“, Šilutės pl. 35G-36, LT-94105 Klaipėda, Lietuva";
-let WD={name:"",order:"",email:"",mode:"all",list:"",note:""},wdOpen=false,wdDone=null,wdBusy=false,wdDown=false,wdHost=null,wdProbe=null;
-function wdWhen(iso){const t=new Date(iso);if(isNaN(t))return "";try{return t.toLocaleString("lt-LT",{dateStyle:"long",timeStyle:"short"})}catch(x){return t.toLocaleString()}}
+let WD={name:"",order:"",email:"",mode:"all",list:"",note:""},wdOpen=false,wdDone=null,wdBusy=false,wdDown=false,wdHost=null,wdProbe=null,wdOk=false;
+function wdWhen(iso){const t=new Date(iso);if(isNaN(t))return "";try{return t.toLocaleString("lt-LT",{dateStyle:"long",timeStyle:"short",timeZone:"Europe/Vilnius"})+" (Lietuvos laiku)"}catch(x){return t.toLocaleString()}}
 /* viena prekė eilutėje: "kodas × kiekis" (skyrikliai × * ; arba " x "); be skyriklio – kiekis 1 */
 function wdParse(txt){
   const ls=txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
@@ -378,8 +378,9 @@ function wdRender(err){
 /* ar užsakymų programa pasiekiama (tas pats /api/public/config, kurį naudoja užsakymo forma) */
 function wdCheck(){
   if(!API){wdDown=true;wdRender();return}
-  if(api===true||wdProbe)return;
-  wdProbe=get("/api/public/config").then(()=>{api=true},()=>{wdProbe=null;if(!wdDone&&!wdBusy){wdDown=true;wdRender()}});
+  /* atskira vėliavėlė: bendro užsakymo formos `api` nekeičiame, kad MRcheckout.open() vis tiek įkeltų config ir pristatymą */
+  if(api===true||wdOk||wdProbe)return;
+  wdProbe=get("/api/public/config").then(()=>{wdOk=true},()=>{wdProbe=null;if(!wdDone&&!wdBusy){wdDown=true;wdRender()}});
 }
 async function wdSubmit(f){
   if(wdBusy)return;
