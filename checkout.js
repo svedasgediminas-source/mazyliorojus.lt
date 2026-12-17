@@ -26,7 +26,7 @@ const PROMO_ERR={promo_invalid:"unknown",promo_expired:"expired",promo_used:"use
 /* numatytieji pristatymo būdai (kai /api/public/shipping nepasiekiamas); kainas galutinai skaičiuoja serveris */
 const DEF_SHIP=[{id:"omniva",price_cents:349},{id:"dpd",price_cents:349},{id:"venipak",price_cents:349},{id:"lpexpress",price_cents:349},{id:"courier",price_cents:599}];
 const SHIP_IDS=["omniva","dpd","venipak","lpexpress","courier"];
-const SHIP_NAME={omniva:"Omniva paštomatas",dpd:"DPD paštomatas",venipak:"Venipak paštomatas",lpexpress:"LP Express paštomatas",courier:"Kurjeris į namus"};
+const SHIP_NAME={omniva:"Omniva paštomatas",dpd:"DPD paštomatas",venipak:"Venipak paštomatas",lpexpress:"Unisend (buv. LP Express) paštomatas",courier:"Kurjeris į namus"};
 const isLocker=id=>id!=="courier";
 const ZIP=/^(LT-?)?\d{5}$/i,EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const E={contact:"Nurodykite vardą ir pavardę, el. paštą ir telefoną.",email:"Neteisingas el. pašto adresas.",address:"Nurodykite pristatymo adresą, miestą ir pašto kodą.",postcode:"Pašto kodas turi būti LT-12345 formato.",
@@ -297,4 +297,134 @@ try{
     load().then(()=>showReturn(nr,flag));
   }
 }catch(x){}
+/* ---------- elektroninė sutarties atsisakymo funkcija (CK 6.228^10, ES direktyva 2023/2673; privaloma nuo 2026-06-19) ----------
+   Vieta: #wdHost skiltyje „Grąžinimas ir atsisakymo forma“ (index.html, openInfo); poraštės nuoroda „Atsisakyti sutarties“ (#atsisakyti).
+   Žingsniai: mygtukas „Atsisakyti sutarties čia“ -> laukai -> mygtukas „Patvirtinti sutarties atsisakymą“ -> gavimo nr., data ir laikas ekrane.
+   POST {API}/api/public/withdrawals {order_number, email, items:"all"|[{sku,qty}], note?, market:"LT"} -> 201 {ok, receipt, received_at}
+   Vardas ir pavardė (direktyvos 11a str.) siunčiami lauke note – API atskiro lauko neturi.
+   API nepasiekiama -> MR.WD_DOWN (atsisakyti el. paštu). */
+const wcss=document.createElement("style");
+wcss.textContent=`#wdHost{scroll-margin-top:12px;margin:10px 0 6px}#wdHost [hidden]{display:none!important}
+#wdHost .wdf{background:var(--cream);border-radius:14px;padding:12px 14px;margin-top:10px}
+#wdHost fieldset{border:0;padding:0;margin:0 0 8px;min-width:0}#wdHost legend{font-weight:800;font-size:15px;margin-bottom:4px;padding:0}
+#wdHost label.f{display:block;margin:8px 0;font-weight:700;font-size:14.5px;color:var(--ink)}
+#wdHost label.f input,#wdHost label.f textarea{display:block;width:100%;margin-top:4px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font:400 16px/1.3 inherit;color:var(--ink)}
+#wdHost label.f textarea{min-height:76px;resize:vertical}
+#wdHost .opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;background:#fff;font-size:15px;color:var(--ink)}#wdHost .opt input{accent-color:var(--mint)}
+#wdHost .hint{display:block;font-weight:400;font-size:13.5px;color:var(--ink-2);margin-top:4px}
+#wdHost .err{color:var(--err);font-weight:700;margin:8px 0}
+#wdHost .cta[disabled]{background:#C9D1DC}
+#wdHost .wd-ok{background:var(--mint-xl);border-radius:14px;padding:12px 14px}#wdHost .wd-ok h3{margin:0 0 8px}
+#wdHost .wd-ok dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 8px}#wdHost .wd-ok dt{font-weight:800}#wdHost .wd-ok dd{margin:0;word-break:break-word}
+#wdHost .wd-ok p{margin:6px 0}#wdHost .lkb{border:0;background:none;padding:0;color:var(--mint-d);text-decoration:underline;font:inherit;cursor:pointer}`;
+document.head.appendChild(wcss);
+
+const WT={open:"Atsisakyti sutarties čia",btn:"Patvirtinti sutarties atsisakymą",sending:"Siunčiama…",
+  intro:"Užpildykite laukus ir paspauskite „Patvirtinti sutarties atsisakymą“. Gavimo numerį, datą ir laiką parodysime iš karto, o patvirtinimą atsiųsime Jūsų nurodytu el. paštu.",
+  nameL:"Vardas ir pavardė",ordL:"Užsakymo numeris",emL:"El. paštas (tas pats, kuriuo pateikėte užsakymą)",itL:"Kurių prekių atsisakote",
+  all:"Viso užsakymo",some:"Tik šių prekių",listL:"Prekių kodai ir kiekiai",listP:"Kiekviena prekė naujoje eilutėje: prekės kodas × kiekis, pvz. ZU-4410 × 2. Be ženklo × kiekis – 1. Prekės kodą rasite užsakymo patvirtinimo laiške.",
+  noteL:"Pastaba (nebūtina, priežasties nurodyti nereikia)",
+  notice:"Paspaudus „Patvirtinti sutarties atsisakymą“, atsisakoma sutarties dėl nurodytų prekių.",
+  okT:"Pranešimą apie sutarties atsisakymą gavome",okNr:"Gavimo numeris",okAt:"Gavimo laikas",
+  okP:"Patvirtinimą atsiųsime Jūsų nurodytu el. paštu. Išsaugokite gavimo numerį. Jei laiško negausite, rašykite "+MAIL+".",
+  okR:"Prekes išsiųskite per 14 dienų adresu: ",again:"Pateikti kitą atsisakymą",
+  e:{name:"Įveskite vardą ir pavardę.",order:"Įveskite užsakymo numerį.",orderF:"Neteisingas užsakymo numerio formatas. Patikrinkite numerį.",email:"Įveskite teisingą el. pašto adresą.",
+    items:"Įrašykite bent vieną prekę: prekės kodas × kiekis.",itemsMax:"Galima nurodyti daugiausia 100 prekių.",itemsF:"Nepavyko perskaityti eilutės „{l}“. Naudokite formą prekės kodas × kiekis (kiekis 1–999).",
+    itemsS:"Patikrinkite prekių sąrašą (prekės kodas × kiekis) arba rašykite "+MAIL+".",rate:"Per daug bandymų. Pabandykite po valandos arba rašykite "+MAIL+".",
+    any:"Nepavyko išsiųsti. Bandykite dar kartą arba rašykite "+MAIL+"."}};
+const WD_DOWN=MR.WD_DOWN||("Šiuo metu formą pasiekti nepavyko. Atsisakymą atsiųskite el. paštu "+MAIL+" – tai galioja lygiai taip pat.");
+const RET=MR.RETURN_ADDR||"MB „Baltgate“, Šilutės pl. 35G-36, LT-94105 Klaipėda, Lietuva";
+let WD={name:"",order:"",email:"",mode:"all",list:"",note:""},wdOpen=false,wdDone=null,wdBusy=false,wdDown=false,wdHost=null,wdProbe=null;
+function wdWhen(iso){const t=new Date(iso);if(isNaN(t))return "";try{return t.toLocaleString("lt-LT",{dateStyle:"long",timeStyle:"short"})}catch(x){return t.toLocaleString()}}
+/* viena prekė eilutėje: "kodas × kiekis" (skyrikliai × * ; arba " x "); be skyriklio – kiekis 1 */
+function wdParse(txt){
+  const ls=txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!ls.length)return{empty:true};if(ls.length>100)return{max:true};
+  const items=[];
+  for(const l of ls){
+    const m=/^(.+?)\s*(?:×|\*|;|\sx\s)\s*(\d{1,4})$/i.exec(l);
+    const sku=(m?m[1]:l).trim(),qty=m?+m[2]:1;
+    if(!sku||sku.length>64||qty<1||qty>999)return{bad:l};
+    items.push({sku,qty});
+  }
+  return{items};
+}
+function wdRender(err){
+  if(!wdHost||!wdHost.isConnected)return;
+  if(wdDone){
+    const when=wdWhen(wdDone.at);
+    wdHost.innerHTML=`<div class="wd-ok" role="status" tabindex="-1"><h3>${esc(WT.okT)}</h3><dl><dt>${esc(WT.okNr)}</dt><dd>${esc(wdDone.receipt)}</dd>${when?`<dt>${esc(WT.okAt)}</dt><dd>${esc(when)}</dd>`:""}</dl><p>${esc(WT.okR+RET+".")}</p><p>${esc(WT.okP)}</p><button class="lkb" type="button" data-wd-again>${esc(WT.again)}</button></div>`;
+    return;
+  }
+  if(wdDown){wdHost.innerHTML=`<p class="note" role="alert">${esc(WD_DOWN)}</p>`;return}
+  if(!wdOpen){wdHost.innerHTML=`<button class="cta" type="button" data-wd-open>${esc(WT.open)}</button>`;return}
+  const w=WD,v=k=>esc(w[k]);
+  wdHost.innerHTML=`<div class="wdf"><p class="note">${esc(WT.intro)}</p>
+  <form novalidate>
+    <label class="f">${esc(WT.nameL)}<input type="text" name="name" required maxlength="120" autocomplete="name" value="${v("name")}"></label>
+    <label class="f">${esc(WT.ordL)}<input type="text" name="order" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${v("order")}"></label>
+    <label class="f">${esc(WT.emL)}<input type="email" name="email" required maxlength="160" autocomplete="email" value="${v("email")}"></label>
+    <fieldset><legend>${esc(WT.itL)}</legend>
+      <label class="opt"><input type="radio" name="mode" value="all"${w.mode==="all"?" checked":""}><span>${esc(WT.all)}</span></label>
+      <label class="opt"><input type="radio" name="mode" value="some"${w.mode==="some"?" checked":""}><span>${esc(WT.some)}</span></label>
+      <label class="f" data-list${w.mode==="some"?"":" hidden"}>${esc(WT.listL)}<textarea name="list" maxlength="6000" spellcheck="false">${v("list")}</textarea><small class="hint">${esc(WT.listP)}</small></label>
+    </fieldset>
+    <label class="f">${esc(WT.noteL)}<textarea name="note" maxlength="800">${v("note")}</textarea></label>
+    <p class="note">${esc(WT.notice)}</p>
+    <div data-wd-err aria-live="polite">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>
+    <button class="cta" type="submit"${wdBusy?" disabled":""}>${esc(wdBusy?WT.sending:WT.btn)}</button>
+  </form></div>`;
+}
+/* ar užsakymų programa pasiekiama (tas pats /api/public/config, kurį naudoja užsakymo forma) */
+function wdCheck(){
+  if(!API){wdDown=true;wdRender();return}
+  if(api===true||wdProbe)return;
+  wdProbe=get("/api/public/config").then(()=>{api=true},()=>{wdProbe=null;if(!wdDone&&!wdBusy){wdDown=true;wdRender()}});
+}
+async function wdSubmit(f){
+  if(wdBusy)return;
+  const el=f.elements,fail=(k,field,extra)=>{const box=f.querySelector("[data-wd-err]");box.innerHTML='<p class="err" role="alert"></p>';box.firstChild.textContent=(WT.e[k]||WT.e.any).replace("{l}",extra||"");if(field)field.focus()};
+  const name=el.name.value.trim().replace(/\s+/g," "),order=el.order.value.trim().toUpperCase(),email=el.email.value.trim();
+  if(name.length<2)return fail("name",el.name);
+  if(!order)return fail("order",el.order);
+  if(!/^[A-Z0-9][A-Z0-9-]{2,39}$/.test(order))return fail("orderF",el.order);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160)return fail("email",el.email);
+  let items="all";
+  if(WD.mode==="some"){
+    const p=wdParse(el.list.value);
+    if(p.empty)return fail("items",el.list);if(p.max)return fail("itemsMax",el.list);if(p.bad)return fail("itemsF",el.list,p.bad);
+    items=p.items;
+  }
+  const extra=el.note.value.trim();
+  const body={order_number:order,email,items,market:"LT",note:("Vardas, pavardė: "+name+(extra?"\n"+extra:"")).slice(0,1000)};
+  wdBusy=true;wdRender();
+  let r,data={};
+  if(!API){wdBusy=false;wdDown=true;wdRender();return}
+  try{r=await post("/api/public/withdrawals",body);data=await r.json().catch(()=>({}))}
+  catch(x){wdBusy=false;wdDown=true;wdRender();return}
+  wdBusy=false;
+  if(r.status===201&&data&&data.ok&&data.receipt){
+    wdDone={receipt:String(data.receipt),at:data.received_at};
+    WD={name:"",order:"",email:"",mode:"all",list:"",note:""};wdOpen=false;
+    wdRender();
+    const ok=wdHost&&wdHost.querySelector(".wd-ok");if(ok)ok.focus({preventScroll:true});
+    return;
+  }
+  /* 404/5xx be JSON – programa dar neįdiegta arba neveikia */
+  if(r.status===404||r.status>=500&&!(data&&data.error)){wdDown=true;wdRender();return}
+  const code=r.status===429?"rate":data&&data.error;
+  const k=code==="rate"?"rate":code==="order_number"?"orderF":code==="email"?"email":code==="items"?"itemsS":"any";
+  wdRender(WT.e[k]);
+}
+MR.mountWithdraw=function(host){
+  if(!host)return;
+  wdHost=host;wdDown=false;wdRender();
+  if(host._wd)return;host._wd=true;
+  host.addEventListener("click",e=>{if(e.target.closest("[data-wd-again]")){wdDone=null;wdRender();return}if(e.target.closest("[data-wd-open]")){wdOpen=true;wdRender();wdCheck();const i=host.querySelector("input[name=name]");if(i)i.focus()}});
+  host.addEventListener("input",e=>{const n=e.target.name;if(n==="name"||n==="order"||n==="email"||n==="list"||n==="note")WD[n]=e.target.value});
+  host.addEventListener("change",e=>{if(e.target.name==="mode"){WD.mode=e.target.value;const l=host.querySelector("[data-list]");if(l)l.hidden=WD.mode!=="some"}});
+  host.addEventListener("submit",e=>{e.preventDefault();wdSubmit(e.target)});
+};
+/* skiltis jau atidaryta prieš įkeliant šį failą (pvz. adresas su #atsisakyti) */
+{const h=document.getElementById("wdHost");if(h)MR.mountWithdraw(h)}
 })();
