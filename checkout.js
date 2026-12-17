@@ -77,7 +77,8 @@ const bulky=()=>MR.lines().some(l=>l.p.b||(ship&&ship.bulky.has(l.p.k)));
 function shipCents(){const m=methods().find(x=>x.id===d.delivery);if(!m)return 0;return bulky()&&ship&&ship.bulkyC!=null?Math.max(ship.bulkyC,m.price_cents):m.price_cents}
 const online=()=>!!(cfg&&cfg.stripe);
 const bank=()=>!!(cfg&&cfg.paysera); /* Paysera: mokėjimas per elektroninę bankininkystę */
-const payWays=()=>[online()&&"stripe",bank()&&"paysera","transfer"].filter(Boolean);
+const transfer=()=>!cfg||cfg.transfer!==false; /* IBAN neįrašytas (config.transfer=false) – pavedimo nesiūlome */
+const payWays=()=>[online()&&"stripe",bank()&&"paysera",transfer()&&"transfer"].filter(Boolean);
 const payOnline=p=>p==="stripe"||p==="paysera";
 const lockerList=id=>!!(ship&&ship.lockers[id]&&!d.lfail);
 const lkLabel=x=>[x.name,x.address,x.city].filter(Boolean).join(", ");
@@ -114,7 +115,7 @@ function renderForm(err){
   <fieldset><legend>Apmokėjimas</legend>
    ${online()?`<label class="opt"><input type="radio" name="pay" value="stripe"${d.pay==="stripe"?" checked":""}><span>Kortele, Apple Pay, Google Pay arba Revolut Pay</span></label>`:""}
    ${bank()?`<label class="opt"><input type="radio" name="pay" value="paysera"${d.pay==="paysera"?" checked":""}><span>Per elektroninę bankininkystę (Swedbank, SEB, Luminor, Revolut ir kt.)</span></label>`:""}
-   <label class="opt"><input type="radio" name="pay" value="transfer"${d.pay==="transfer"?" checked":""}><span>Bankiniu pavedimu (mokėjimo duomenis parodysime pateikus užsakymą)</span></label>
+   ${transfer()?`<label class="opt"><input type="radio" name="pay" value="transfer"${d.pay==="transfer"?" checked":""}><span>Bankiniu pavedimu (mokėjimo duomenis parodysime pateikus užsakymą)</span></label>`:""}
    ${online()?`<p class="note">Mokėjimus apdoroja Stripe. Kortelės duomenis įvesite saugiame Stripe puslapyje – mes jų negauname.</p>`:""}
    ${bank()?`<p class="note">Mokėjimus per banką apdoroja UAB „Paysera LT“. Banką pasirinksite Paysera puslapyje, prisijungsite savo banke – banko prisijungimo duomenų mes negauname.</p>`:""}
   </fieldset>
@@ -237,7 +238,7 @@ dl.addEventListener("submit",async e=>{
     }
     renderOk(data,r.status===502?"Mokėjimo internetu pradėti nepavyko, bet užsakymas išsaugotas – galite apmokėti pavedimu.":"");return;
   }
-  if(r.status===502&&(data.error==="stripe_failed"||data.error==="paysera_failed")&&data.number){Array.from(MR.cart().keys()).forEach(k=>MR.setQty(k,0));renderOk(data,"Mokėjimo internetu pradėti nepavyko, bet užsakymas išsaugotas – galite apmokėti pavedimu.");return}
+  if(r.status===502&&(data.error==="stripe_failed"||data.error==="paysera_failed")&&data.number&&data.pay_method==="transfer"){Array.from(MR.cart().keys()).forEach(k=>MR.setQty(k,0));renderOk(data,"Mokėjimo internetu pradėti nepavyko, bet užsakymas išsaugotas – galite apmokėti pavedimu.");return}
   const code=r.status===429?"rate":data.error;
   if(typeof code==="string"&&code.indexOf("promo_")===0){
     d.pcode=body.promo_code||"";d.promo=null;
@@ -247,9 +248,10 @@ dl.addEventListener("submit",async e=>{
   if(code==="closed"&&cfg)cfg.open=false;
   if(code==="stripe_off"&&cfg){cfg.stripe=false;d.pay=""}
   if(code==="paysera_off"&&cfg){cfg.paysera=false;d.pay=""}
+  if(code==="transfer_off"&&cfg){cfg.transfer=false;d.pay=""}
   if(code==="locker_unknown"){d.locker=null;d.lres=null}
   if(code==="carrier"||code==="carrier_off"||code==="bulky_locker")load().then(()=>renderForm(code==="bulky_locker"?E.bulky:E.delivery));
-  else renderForm(E[code==="locker_required"||code==="locker_unknown"?"locker":code]||(code==="stripe_off"||code==="paysera_off"?E.payoff:E.any));
+  else renderForm(E[code==="locker_required"||code==="locker_unknown"?"locker":code]||(code==="stripe_off"||code==="paysera_off"||code==="transfer_off"?E.payoff:(code==="stripe_failed"||code==="paysera_failed")&&typeof data.message==="string"?data.message.slice(0,300):E.any));
 });
 function bankHTML(pay,total){
   return pay&&pay.iban?`<h3>Mokėjimo duomenys</h3><dl class="pay"><dt>Gavėjas</dt><dd>${esc(pay.receiver||"MB „Baltgate“")}</dd><dt>IBAN</dt><dd>${esc(pay.iban)}</dd>${pay.bank?`<dt>Bankas</dt><dd>${esc(pay.bank)}</dd>`:""}<dt>Paskirtis</dt><dd>${esc(pay.purpose||"")}</dd>${Number.isInteger(total)?`<dt>Suma</dt><dd>${eur(total)}</dd>`:""}</dl>`:"";
