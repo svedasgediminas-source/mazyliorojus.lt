@@ -159,6 +159,11 @@ dialog::backdrop{background:rgba(34,48,74,.45)}
 .ship{display:flex;gap:10px;align-items:flex-start;background:var(--mint-xl);border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700;font-size:15px}
 .ship.pl{background:var(--sky-l)}
 .ship small{display:block;font-weight:600;color:var(--ink-2)}
+.eug{display:flex;gap:12px;align-items:center;border:2px solid #004494;border-radius:14px;padding:8px 12px;margin:10px 0;text-decoration:none;color:var(--ink);background:#fff;font-weight:700;font-size:15px}
+.eug img{width:60px;height:auto;border-radius:4px;flex:none}
+.eug small{display:block;font-weight:600;color:var(--ink-2)}
+.eugF img{display:block;width:100%;max-width:440px;height:auto;border:1px solid #d6dbe4;border-radius:8px;margin:8px 0}
+footer .eugT{display:inline-block;margin-top:8px}footer .eugT img{width:110px;height:auto;border-radius:4px;display:block}
 .facts{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
 .facts li{display:flex;gap:10px;align-items:flex-start;background:var(--cream);border-radius:12px;padding:8px 12px;font-size:15px}
 .facts b{min-width:110px}
@@ -371,6 +376,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;
       MB „Baltgate“, įmonės kodas 308175773<br>
       PVM mokėtojo kodas LT100021207211<br>
       Šilutės pl. 35G-36, LT-94105 Klaipėda</p>
+      <a class="eugT" href="img/teisine-garantija-lt.jpg" target="_blank" rel="noopener" title="ES teisinės garantijos pranešimas – teisinė garantija 2 metai"><img src="img/teisine-garantija-lt.jpg" width="110" height="146" loading="lazy" alt="ES teisinės garantijos pranešimas: teisinė garantija – mažiausiai 2 metai"></a>
     </div>
     <p class="copy">© 2026 MB „Baltgate“. Mokėjimus apdoroja Stripe ir Paysera. Naudojama tik būtina naršyklės saugykla – stebėjimo ir reklamos slapukų nėra.</p>
   </div>
@@ -609,6 +615,7 @@ function paintProduct(){
    ${p.v.length>1?`<label class="vsel">${esc(p.lt.vl||"Pasirinkite")}<select id="pdV">${p.v.map((x,k)=>`<option value="${k}"${k===cur.j?" selected":""}${vOut(x)?" disabled":""}>${esc(vLab(x)||vSku(x))} – ${eurN(vPrice(x))}${vOut(x)?" (nėra)":""}</option>`).join("")}</select></label>`:""}
    <div class="buy">${ok?`<span class="qty"><button type="button" data-q="-1" aria-label="Mažinti kiekį">−</button><input id="pdQ" inputmode="numeric" value="${cur.qty}" aria-label="Kiekis"><button type="button" data-q="1" aria-label="Didinti kiekį">+</button></span><button class="add" type="button" id="pdAdd">Į krepšelį</button>`:`<button class="add" type="button" disabled>Šiuo metu nėra</button>`}</div>
    <div class="ship${pl?" pl":""}"><svg width="22" height="22" aria-hidden="true"><use href="#i-truck"/></svg><div>${esc(shipTxt(p))}<small>${p.b?"Didelė prekė – pristatome tik kurjeriu (5,99 €). Šios prekės grąžinimo kurjeriu kaina – iki 15 €.":"Į paštomatą 3,49 € arba kurjeriu 5,99 €."}</small></div></div>
+   <a class="eug" href="img/teisine-garantija-lt.jpg" target="_blank" rel="noopener" aria-label="ES teisinės garantijos pranešimas (atsidarys naujame lange)"><img src="img/teisine-garantija-lt.jpg" width="60" height="80" alt=""><span>Teisinė garantija – 2 metai<small>ES suderintas teisinės garantijos pranešimas – paspauskite, kad padidintumėte</small></span></a>
    ${p.isp&&p.isp.length?`<div class="warn" role="note"><h3><svg width="20" height="20" aria-hidden="true"><use href="#i-warn"/></svg>Įspėjimai</h3><ul>${p.isp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
    <ul class="facts">${facts.map(f=>`<li><b>${esc(f[0])}</b><span>${esc(f[1])}</span></li>`).join("")}</ul>
   </div></div>
@@ -617,7 +624,8 @@ function paintProduct(){
   ${p.lt.s&&p.lt.s.length?`<h3>Savybės</h3><ul class="specs">${p.lt.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
   <div class="gpsr"><h3>Gamintojas / atsakingas asmuo ES</h3><p>${esc(g.n||"–")}${g.a?"<br>"+esc(g.a):""}${g.e?"<br>"+contact(g.e):""}</p>
   <p>Pardavėjas: MB „Baltgate“, Šilutės pl. 35G-36, LT-94105 Klaipėda, <a href="mailto:${MAIL}">${MAIL}</a>.</p>
-  <p>Teisinė garantija – 2 metai nuo pristatymo. Jei prekė neatitinka sutarties, pagal ES ir Lietuvos teisę galite reikalauti ją nemokamai pataisyti ar pakeisti, o tam tikrais atvejais – sumažinti kainą arba nutraukti sutartį. Už tai atsako pardavėjas MB „Baltgate“.</p></div></div>`;
+  <p>Teisinė garantija – 2 metai nuo pristatymo. Jei prekė neatitinka sutarties, pagal ES ir Lietuvos teisę galite reikalauti ją nemokamai pataisyti ar pakeisti, o tam tikrais atvejais – sumažinti kainą arba nutraukti sutartį. Už tai atsako pardavėjas MB „Baltgate“.</p>
+  <div class="eugF"><a href="img/teisine-garantija-lt.jpg" target="_blank" rel="noopener"><img src="img/teisine-garantija-lt.jpg" width="903" height="1200" loading="lazy" alt="ES suderintas teisinės garantijos pranešimas: Europos Sąjungoje parduodamoms prekėms taikoma mažiausiai dvejų metų teisinės garantijos apsauga. Pardavėjai atsako už bet kokį neatitikimą, kuris egzistavo prekių pristatymo metu ir kuris paaiškėja per teisinės garantijos laikotarpį; tokiu atveju pardavėjai privalo pasiūlyti prekę nemokamai sutaisyti arba pakeisti, kai kuriais atvejais – sumažinti kainą arba grąžinti visą sumokėtą sumą. Daugiau: europa.eu/youreurope/garantijos"></a></div></div></div>`;
 }
 $("#pdB").addEventListener("click",e=>{
   const t=e.target.closest("[data-ph],[data-q],#pdAdd");if(!t)return;
