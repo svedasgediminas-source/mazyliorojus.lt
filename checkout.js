@@ -74,7 +74,10 @@ function load(){
 }
 const methods=()=>(ship?ship.methods:DEF_SHIP);
 const bulky=()=>MR.lines().some(l=>l.p.b||(ship&&ship.bulky.has(l.p.k)));
-function shipCents(){const m=methods().find(x=>x.id===d.delivery);if(!m)return 0;return bulky()&&ship&&ship.bulkyC!=null?Math.max(ship.bulkyC,m.price_cents):m.price_cents}
+/* kiekvienas sandėlis – atskira siunta (index.html shipFor = admin orderShipCents) */
+const isBig=p=>!!(p.b||(ship&&ship.bulky.has(p.k)));
+const parcels=(id=d.delivery)=>{const m=methods().find(x=>x.id===id);return m?MR.shipFor(MR.lines(),m.price_cents,ship&&ship.bulkyC!=null?ship.bulkyC:null,isBig):[]};
+function shipCents(id){return parcels(id).reduce((s,x)=>s+x.c,0)}
 const online=()=>!!(cfg&&cfg.stripe);
 const bank=()=>!!(cfg&&cfg.paysera); /* Paysera: mokėjimas per elektroninę bankininkystę */
 const transfer=()=>!cfg||cfg.transfer!==false; /* IBAN neįrašytas (config.transfer=false) – pavedimo nesiūlome */
@@ -108,7 +111,7 @@ function renderForm(err){
    <label class="f">Telefonas<input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+370 6xx xxxxx" value="${esc(d.phone||"")}"></label>
   </fieldset>
   <fieldset><legend>Pristatymas</legend>
-   ${methods().map(m=>{const dis=big&&isLocker(m.id);return `<label class="opt${dis?" dis":""}"><input type="radio" name="delivery" value="${m.id}"${d.delivery===m.id?" checked":""}${dis?" disabled":""}><span>${esc(SHIP_NAME[m.id])}</span><b>${eur(m.price_cents)}</b></label>`}).join("")}
+   ${methods().map(m=>{const dis=big&&isLocker(m.id);return `<label class="opt${dis?" dis":""}"><input type="radio" name="delivery" value="${m.id}"${d.delivery===m.id?" checked":""}${dis?" disabled":""}><span>${esc(SHIP_NAME[m.id])}</span><b>${eur(dis?m.price_cents:shipCents(m.id))}</b></label>`}).join("")}
    ${big?`<p class="note">${esc(E.bulky)}</p>`:""}
    <div id="coAddr">${addrHTML()}</div>
   </fieldset>
@@ -127,9 +130,10 @@ function renderForm(err){
   <label class="f">Pastaba (neprivaloma)<textarea name="comment" rows="2" maxlength="500">${esc(d.comment||"")}</textarea></label>
   <div class="tot"><span>Prekės</span><span>${eur(items)}</span></div>
   ${disc?`<div class="tot"><span>Nuolaida (${esc(d.promo.code)})</span><span>−${eur(disc)}</span></div>`:""}
-  <div class="tot"><span>Pristatymas (${esc(SHIP_NAME[d.delivery]||"")})</span><span>${eur(sc)}</span></div>
+  <div class="tot"><span>Pristatymas (${esc(SHIP_NAME[d.delivery]||"")}${parcels().length>1?`, ${parcels().length} siuntos`:""})</span><span>${eur(sc)}</span></div>
+  ${parcels().length>1?`<p class="note">${parcels().map(x=>`${esc(x.n.charAt(0).toUpperCase()+x.n.slice(1))}: ${eur(x.c)}`).join(" · ")}</p>`:""}
   <div class="tot b"><span>Iš viso</span><span>${eur(items-disc+sc)}</span></div>
-  <p class="note">Kainos su 21 % PVM. Galutinę sumą patvirtins parduotuvė pateikus užsakymą.${new Set(ls.map(l=>(l.p.d||{}).from)).size>1?" Prekės siunčiamos iš kelių tiekėjų sandėlių, todėl gali atkeliauti keliomis siuntomis; pristatymo kainą mokate vieną kartą.":""}</p>
+  <p class="note">Kainos su 21 % PVM. Galutinę sumą patvirtins parduotuvė pateikus užsakymą.${parcels().length>1?" Prekės siunčiamos iš kelių sandėlių atskiromis siuntomis – pristatymas skaičiuojamas už kiekvieną siuntą.":""}</p>
   <label class="chk"><input type="checkbox" name="accept" required${d.accept?" checked":""}><span>Susipažinau ir sutinku su <button type="button" class="lkb" data-info-co="taisykles">pirkimo–pardavimo taisyklėmis</button> ir <button type="button" class="lkb" data-info-co="privatumas">privatumo politika</button>.</span></label>
   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>
