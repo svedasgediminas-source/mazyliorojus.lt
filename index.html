@@ -158,6 +158,7 @@ dialog::backdrop{background:rgba(34,48,74,.45)}
 .vsel select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;margin-top:4px}
 .ship{display:flex;gap:10px;align-items:flex-start;background:var(--mint-xl);border-radius:14px;padding:10px 14px;margin:10px 0;font-weight:700;font-size:15px}
 .ship.pl{background:var(--sky-l)}
+.stk{font-weight:700;font-size:14px;color:#1f7a4d;margin:4px 0 2px}.stk.low{color:#c2410c}
 .ship small{display:block;font-weight:600;color:var(--ink-2)}
 .eug{display:flex;gap:12px;align-items:center;border:2px solid #004494;border-radius:14px;padding:8px 12px;margin:10px 0;text-decoration:none;color:var(--ink);background:#fff;font-weight:700;font-size:15px}
 .eug img{width:60px;height:auto;border-radius:4px;flex:none}
@@ -443,7 +444,12 @@ const P=[];
   if(!p||!p.k||seen.has(p.k)||!Array.isArray(p.v)||!p.v.length||!p.lt||!p.lt.n)return;
   p.c=(Array.isArray(p.c)?p.c:[]).filter(c=>CATS[c]);seen.add(p.k);P.push(p)})})();
 /* variantas: [SKU, pavadinimas, kaina su PVM, žymė ''|'out', nuotraukos indeksas] */
-const vSku=v=>String(v[0]),vLab=v=>String(v[1]||""),vPrice=v=>+v[2]||0,vOut=v=>v[3]==="out"||!(+v[2]>0),vPh=v=>+v[4]||0;
+const vSku=v=>String(v[0]),vLab=v=>String(v[1]||""),vPrice=v=>+v[2]||0,vPh=v=>+v[4]||0;
+/* likutis (v[5], tiekėjo srautas, atnaujinamas kas rytą): nėra – be ribos (99) */
+const vQty=v=>v.length>5&&v[5]!==""&&v[5]!=null&&isFinite(+v[5])?Math.max(0,Math.floor(+v[5])):null;
+const vMax=v=>{const q=vQty(v);return q==null?99:Math.min(99,q)};
+const vOut=v=>v[3]==="out"||!(+v[2]>0)||vQty(v)===0;
+const stkTxt=v=>{const q=vQty(v);return q==null?"":q<=0?"Šiuo metu nėra":q<=10?`Liko ${q} vnt.`:"Yra sandėlyje"};
 const BY_SKU=new Map();P.forEach((p,i)=>p.v.forEach((v,j)=>BY_SKU.set(vSku(v),{i,j})));
 const BY_KEY=new Map(P.map((p,i)=>[p.k,i]));
 const minPrice=p=>{const a=p.v.filter(v=>!vOut(v)).map(vPrice);return a.length?Math.min(...a):vPrice(p.v[0])};
@@ -470,9 +476,10 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 /* ---------- krepšelis (localStorage: {SKU: kiekis}) ---------- */
 const CART_K="mr_cart";
 const cart=new Map();
-try{const o=JSON.parse(store.get(CART_K)||"{}");Object.keys(o).forEach(k=>{const q=Math.floor(+o[k]);if(BY_SKU.has(k)&&q>0)cart.set(k,Math.min(q,99))})}catch(e){}
+let cartCut=false;
+try{const o=JSON.parse(store.get(CART_K)||"{}");Object.keys(o).forEach(k=>{const q=Math.min(99,Math.floor(+o[k])),r=BY_SKU.get(k);if(r&&q>0){const m=Math.min(q,vMax(P[r.i].v[r.j]));if(m<q)cartCut=true;if(m>0)cart.set(k,m)}})}catch(e){}
 function saveCart(){store.set(CART_K,JSON.stringify(Object.fromEntries(cart)));paintCount()}
-function setQty(sku,q){q=Math.max(0,Math.min(99,Math.floor(+q)||0));if(q)cart.set(sku,q);else cart.delete(sku);saveCart();if($("#cartDlg").open)renderCart()}
+function setQty(sku,q){q=Math.max(0,Math.min(99,Math.floor(+q)||0));const r=BY_SKU.get(sku),mx=r?vMax(P[r.i].v[r.j]):99;if(q>mx){q=mx;toast(mx?`Daugiau nėra – liko ${mx} vnt.`:"Šios prekės nebėra")}if(q)cart.set(sku,q);else cart.delete(sku);saveCart();if($("#cartDlg").open)renderCart()}
 function cartCount(){return cartLines().reduce((n,l)=>n+l.qty,0)}
 function paintCount(){const n=cartCount();$("#cartN").textContent=n;$("#cartBtn").setAttribute("aria-label","Krepšelis, prekių: "+n)}
 function cartLines(){
@@ -585,7 +592,8 @@ document.addEventListener("click",e=>{
   const f=e.target.closest("[data-info]");if(f){e.preventDefault();const d=f.closest("dialog");if(d)closeDlg(d,true);openInfo(f.dataset.info);return}
   if(e.target.id==="resetF"||e.target.id==="resetF2")reset();
 });
-function addToCart(sku,q){const r=BY_SKU.get(sku);if(!r||vOut(P[r.i].v[r.j]))return;setQty(sku,(cart.get(sku)||0)+q);toast("Įdėta į krepšelį")}
+function addToCart(sku,q){const r=BY_SKU.get(sku);if(!r||vOut(P[r.i].v[r.j]))return;const b=cart.get(sku)||0;setQty(sku,b+q);const a=cart.get(sku)||0;
+  if(a===b+q)toast("Įdėta į krepšelį");else if(a>b)toast(`Įdėta ${a-b} vnt. – daugiau nėra (liko ${a} vnt.)`);else toast(`Daugiau nėra – krepšelyje jau ${a} vnt. (tiek liko)`)}
 
 /* ---------- prekės langas (galerija, amžius, įspėjimai, GPSR, iš kur siunčiama) ---------- */
 let cur=null;
@@ -619,7 +627,7 @@ function paintProduct(){
    ${ph.length>1?`<div class="thumbs">${ph.map((u,k)=>`<button type="button" data-ph="${k}" aria-label="Nuotrauka ${k+1}" aria-current="${k===cur.ph}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join("")}</div>`:""}</div>
   <div>
    ${p.mf?`<div class="mfb">${esc(p.mf)}</div>`:""}
-   <div class="price">${eurN(vPrice(v))}</div><div class="vat">Kaina su 21 % PVM. Pristatymas: ${p.b?"":`paštomatas ${eur(shipSum([{p,qty:1}],SHIP_L))}, `}kurjeris ${eur(shipSum([{p,qty:1}],SHIP_C))}.</div>
+   <div class="price">${eurN(vPrice(v))}</div>${stkTxt(v)?`<div class="stk${vQty(v)<=5?" low":""}">${esc(stkTxt(v))}</div>`:""}<div class="vat">Kaina su 21 % PVM. Pristatymas: ${p.b?"":`paštomatas ${eur(shipSum([{p,qty:1}],SHIP_L))}, `}kurjeris ${eur(shipSum([{p,qty:1}],SHIP_C))}.</div>
    ${p.v.length>1?`<label class="vsel">${esc(p.lt.vl||"Pasirinkite")}<select id="pdV">${p.v.map((x,k)=>`<option value="${k}"${k===cur.j?" selected":""}${vOut(x)?" disabled":""}>${esc(vLab(x)||vSku(x))} – ${eurN(vPrice(x))}${vOut(x)?" (nėra)":""}</option>`).join("")}</select></label>`:""}
    <div class="buy">${ok?`<span class="qty"><button type="button" data-q="-1" aria-label="Mažinti kiekį">−</button><input id="pdQ" inputmode="numeric" value="${cur.qty}" aria-label="Kiekis"><button type="button" data-q="1" aria-label="Didinti kiekį">+</button></span><button class="add" type="button" id="pdAdd">Į krepšelį</button>`:`<button class="add" type="button" disabled>Šiuo metu nėra</button>`}</div>
    <div class="ship${pl?" pl":""}"><svg width="22" height="22" aria-hidden="true"><use href="#i-truck"/></svg><div>${esc(shipTxt(p))}<small>${p.b?`Didelė prekė – pristatome tik kurjeriu (${eur(shipSum([{p,qty:1}],SHIP_C))}). Šios prekės grąžinimo kurjeriu kaina – iki 15 €.`:`Į paštomatą ${eur(shipSum([{p,qty:1}],SHIP_L))} arba kurjeriu ${eur(shipSum([{p,qty:1}],SHIP_C))}.`}${p.sg?" Siunčiama atskira siunta – perkant kartu su prekėmis iš kito sandėlio, pristatymas mokamas už kiekvieną siuntą.":""}</small></div></div>
@@ -638,12 +646,12 @@ function paintProduct(){
 $("#pdB").addEventListener("click",e=>{
   const t=e.target.closest("[data-ph],[data-q],#pdAdd");if(!t)return;
   if(t.dataset.ph!=null){cur.ph=+t.dataset.ph;paintProduct();return}
-  if(t.dataset.q!=null){cur.qty=Math.max(1,Math.min(99,cur.qty+(+t.dataset.q)));const q=$("#pdQ");if(q)q.value=cur.qty;return}
+  if(t.dataset.q!=null){cur.qty=Math.max(1,Math.min(vMax(P[cur.i].v[cur.j])||1,cur.qty+(+t.dataset.q)));const q=$("#pdQ");if(q)q.value=cur.qty;return}
   if(t.id==="pdAdd"){const p=P[cur.i];addToCart(vSku(p.v[cur.j]),cur.qty);closeDlg($("#pdDlg"),true);openCart()}
 });
 $("#pdB").addEventListener("change",e=>{
-  if(e.target.id==="pdV"){cur.j=+e.target.value;const p=P[cur.i],k=vPh(p.v[cur.j]);if(k&&k<phList(p).length)cur.ph=k;paintProduct()}
-  if(e.target.id==="pdQ"){cur.qty=Math.max(1,Math.min(99,Math.floor(+e.target.value)||1));e.target.value=cur.qty}
+  if(e.target.id==="pdV"){cur.j=+e.target.value;cur.qty=Math.max(1,Math.min(vMax(P[cur.i].v[cur.j])||1,cur.qty));const p=P[cur.i],k=vPh(p.v[cur.j]);if(k&&k<phList(p).length)cur.ph=k;paintProduct()}
+  if(e.target.id==="pdQ"){cur.qty=Math.max(1,Math.min(vMax(P[cur.i].v[cur.j])||1,Math.floor(+e.target.value)||1));e.target.value=cur.qty}
 });
 $("#pdDlg").addEventListener("close",()=>{const u=new URL(location.href);if(u.searchParams.has("p")){u.searchParams.delete("p");history.replaceState(history.state,"",u.pathname+u.search)}seoList()});
 
@@ -654,7 +662,7 @@ function renderCart(){
   const tot=ls.reduce((s,l)=>s+l.cents*l.qty,0);
   const froms=new Set(ls.map(l=>(l.p.d||{}).from||"LT")),bulky=ls.some(l=>l.p.b),parc=shipFor(ls,SHIP_L,SHIP_C);
   $("#cartB").innerHTML=`<ul class="lines">${ls.map(l=>`<li class="line"><img src="${esc(l.p.img||"favicon.svg")}" alt="" referrerpolicy="no-referrer" loading="lazy">
-   <div><div class="nm">${esc(l.name)}</div><div class="sm">${eur(l.cents)} už vnt. · ${esc(shipTxt(l.p))}</div></div>
+   <div><div class="nm">${esc(l.name)}</div><div class="sm">${eur(l.cents)} už vnt. · ${esc(shipTxt(l.p))}${vQty(l.v)!=null&&vQty(l.v)<=10?` · liko ${vQty(l.v)} vnt.`:""}</div></div>
    <div class="rt"><span class="qty"><button type="button" data-cq="${esc(l.sku)}" data-d="-1" aria-label="Mažinti kiekį">−</button><input value="${l.qty}" data-ci="${esc(l.sku)}" inputmode="numeric" aria-label="Kiekis"><button type="button" data-cq="${esc(l.sku)}" data-d="1" aria-label="Didinti kiekį">+</button></span>
    <b>${eur(l.cents*l.qty)}</b><button class="rm" type="button" data-rm="${esc(l.sku)}">Pašalinti</button></div></li>`).join("")}</ul>
    <div class="sum"><span>Prekių suma</span><span>${eur(tot)}</span></div>
@@ -673,7 +681,7 @@ $("#cartB").addEventListener("click",e=>{
     else toast(SOON);
   }
 });
-$("#cartB").addEventListener("change",e=>{const s=e.target.dataset.ci;if(s)setQty(s,e.target.value)});
+$("#cartB").addEventListener("change",e=>{const s=e.target.dataset.ci;if(!s)return;const v=String(e.target.value).trim();if(v===""||!(Math.floor(+v)>=0)){renderCart();return}setQty(s,v)});
 
 /* ---------- teisinė informacija ---------- */
 const SELLER="MB „Baltgate“, įmonės kodas 308175773, PVM mokėtojo kodas LT100021207211, buveinė: Šilutės pl. 35G-36, LT-94105 Klaipėda, Lietuva. El. paštas: "+MAIL+". Telefonas: +370 674 35027.";
@@ -769,7 +777,7 @@ $("#ckOk").addEventListener("click",()=>{store.set("mr_ck","1");$("#ck").hidden=
 window.MR={P,shipFor,API:window.SHOP_API,esc,eur,cart:()=>cart,setQty,lines:cartLines,openDlg,closeDlg,openCart,openInfo,toast,SOON,MAIL,RETURN_ADDR,WD_DOWN,bulkyInCart:()=>cartLines().some(l=>l.p.b)};
 
 /* ---------- pradžia: ?k=<kategorija>, ?p=<prekė>, ?q=<paieška>, #taisykles ir pan. ---------- */
-paintCount();renderBrands();
+if(cartCut){saveCart();setTimeout(()=>toast("Kai kurių prekių kiekis krepšelyje sumažintas – tiek liko tiekėjo sandėlyje"),600)}paintCount();renderBrands();
 const u=new URLSearchParams(location.search);
 const k=+u.get("k");if(u.has("k")&&CATS[k])st.cat=k;
 const q0=u.get("q");if(q0){st.q=q0.slice(0,60);$("#q").value=st.q}

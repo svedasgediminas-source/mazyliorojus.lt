@@ -255,7 +255,7 @@ dl.addEventListener("submit",async e=>{
   if(code==="transfer_off"&&cfg){cfg.transfer=false;d.pay=""}
   if(code==="locker_unknown"){d.locker=null;d.lres=null}
   if(code==="carrier"||code==="carrier_off"||code==="bulky_locker")load().then(()=>renderForm(code==="bulky_locker"?E.bulky:E.delivery));
-  else renderForm(E[code==="locker_required"||code==="locker_unknown"?"locker":code]||(code==="stripe_off"||code==="paysera_off"||code==="transfer_off"?E.payoff:(code==="stripe_failed"||code==="paysera_failed")&&typeof data.message==="string"?data.message.slice(0,300):E.any));
+  else renderForm(E[code==="locker_required"||code==="locker_unknown"?"locker":code]||(code==="stripe_off"||code==="paysera_off"||code==="transfer_off"?E.payoff:(code==="stripe_failed"||code==="paysera_failed"||code==="stock"||code==="unavailable"||code==="unknown_item")&&typeof data.message==="string"?data.message.slice(0,300)+(code==="stock"?"":" Pašalinkite ją iš krepšelio."):E.any));
 });
 function bankHTML(pay,total){
   return pay&&pay.iban?`<h3>Mokėjimo duomenys</h3><dl class="pay"><dt>Gavėjas</dt><dd>${esc(pay.receiver||"MB „Baltgate“")}</dd><dt>IBAN</dt><dd>${esc(pay.iban)}</dd>${pay.bank?`<dt>Bankas</dt><dd>${esc(pay.bank)}</dd>`:""}<dt>Paskirtis</dt><dd>${esc(pay.purpose||"")}</dd>${Number.isInteger(total)?`<dt>Suma</dt><dd>${eur(total)}</dd>`:""}</dl>`:"";
