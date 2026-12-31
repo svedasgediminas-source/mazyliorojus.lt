@@ -233,6 +233,7 @@ dl.addEventListener("submit",async e=>{
   try{r=await post("/api/public/orders",body);data=await r.json().catch(()=>({}))}
   catch(x){busy=false;renderForm(E.net);return}
   busy=false;
+  if(data.number&&(r.ok||r.status===502)&&window.MRstats)window.MRstats.hit("order",{val:data.total_cents});
   if(r.ok&&data.number){
     Array.from(MR.cart().keys()).forEach(k=>MR.setQty(k,0));d.promo=null;d.pcode="";d.pErr="";
     if(payOnline(body.pay)&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
@@ -289,6 +290,7 @@ addEventListener("pageshow",e=>{const r=e.persisted&&$("#coB .redir");if(r)showR
 let infoBack=false;
 {const info=document.getElementById("infoDlg");if(info)info.addEventListener("close",()=>{if(!infoBack||info.open)return;infoBack=false;if(!dl.open&&MR.lines().length)window.MRcheckout.open()})}
 window.MRcheckout={open(){
+  if(window.MRstats)window.MRstats.hit("checkout");
   $("#coT").textContent="Užsakymas";
   $("#coB").innerHTML=`<p class="note">Įkeliama…</p>`;MR.openDlg(dl);
   (api!==true?load():Promise.resolve()).then(()=>{if(dl.open)renderForm()});

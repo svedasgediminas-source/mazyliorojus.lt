@@ -424,6 +424,7 @@ window.CATALOG=/*CATALOG_START*/{"cats":[
 {"i":"school","lt":["Mokyklai","Kuprinės, penalai, gertuvės"]}
 ],"p":[]}/*CATALOG_END*/;
 </script>
+<script src="stats.js"></script>
 <script src="catalog-mr.js"></script>
 <script>
 (function(){
@@ -471,6 +472,7 @@ function ageOk(p,g){if(!g)return true;if(p._ag<0)return AGE_UNKNOWN.includes(g);
 const BRANDS=[...new Set(P.map(p=>p.mf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"lt"));
 
 /* ---------- būtina saugykla ---------- */
+const track=(t,d)=>{if(window.MRstats)window.MRstats.hit(t,d)}; /* anoniminis skaitiklis (stats.js) */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* ---------- krepšelis (localStorage: {SKU: kiekis}) ---------- */
@@ -583,7 +585,7 @@ function render(){
 }
 function reset(){st.cat=-1;st.age=0;st.brand="";st.stock=false;st.q="";st.n=PAGE;$("#q").value="";$("#stock").checked=false;renderBrands();render()}
 function toResults(){const r=$("#prekes");if(!r)return;const t=r.getBoundingClientRect().top;if(t<0||t>innerHeight*.6)r.scrollIntoView({block:"start"})}
-$("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b||b.disabled)return;const c=+b.dataset.cat;st.cat=st.cat===c?-1:c;st.n=PAGE;render();toResults()});
+$("#tiles").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b||b.disabled)return;const c=+b.dataset.cat;st.cat=st.cat===c?-1:c;st.n=PAGE;render();toResults();if(st.cat===c&&window.MRstats)track("cat",{c:window.MRstats.slug(CATS[c].lt[0])})});
 $("#ages").addEventListener("click",e=>{const b=e.target.closest("[data-age]");if(!b)return;st.age=+b.dataset.age;st.n=PAGE;render()});
 $("#brand").addEventListener("change",e=>{st.brand=e.target.value;st.n=PAGE;render()});
 $("#stock").addEventListener("change",e=>{st.stock=e.target.checked;st.n=PAGE;render()});
@@ -597,7 +599,7 @@ document.addEventListener("click",e=>{
   const f=e.target.closest("[data-info]");if(f){e.preventDefault();const d=f.closest("dialog");if(d)closeDlg(d,true);openInfo(f.dataset.info);return}
   if(e.target.id==="resetF"||e.target.id==="resetF2")reset();
 });
-function addToCart(sku,q){const r=BY_SKU.get(sku);if(!r||vOut(P[r.i].v[r.j]))return;const b=cart.get(sku)||0;setQty(sku,b+q);const a=cart.get(sku)||0;
+function addToCart(sku,q){const r=BY_SKU.get(sku);if(!r||vOut(P[r.i].v[r.j]))return;const b=cart.get(sku)||0;setQty(sku,b+q);const a=cart.get(sku)||0;if(a>b)track("cart",{k:P[r.i].k});
   if(a===b+q)toast("Įdėta į krepšelį");else if(a>b)toast(`Įdėta ${a-b} vnt. – daugiau nėra (liko ${a} vnt.)`);else toast(`Daugiau nėra – krepšelyje jau ${a} vnt. (tiek liko)`)}
 
 /* ---------- prekės langas (galerija, amžius, įspėjimai, GPSR, iš kur siunčiama) ---------- */
@@ -605,7 +607,7 @@ let cur=null;
 function phList(p){const a=(p.ph&&p.ph.length?p.ph:[p.img]).filter(Boolean);return a.length?a:["favicon.svg"]}
 function kg(w){return (Math.round(w/100)/10).toString().replace(".",",")+" kg"}
 function openProduct(i){
-  const p=P[i];if(!p)return;
+  const p=P[i];if(!p)return;track("prod",{k:p.k});
   const ph=phList(p),vi=Math.max(0,p.v.findIndex(v=>!vOut(v)));
   cur={i,j:vi,ph:Math.max(0,Math.min(vPh(p.v[vi]),ph.length-1)),qty:1};
   $("#pdT").textContent=p.lt.n;
@@ -722,12 +724,12 @@ const INFO={
   ["14. Taikoma teisė ir taisyklių keitimas","p",["Taikoma Lietuvos Respublikos teisė. Šios taisyklės neriboja jūsų, kaip vartotojo, įstatymais suteiktų teisių. Taisykles galime keisti; jūsų užsakymui taikomos taisyklės, galiojusios jį pateikiant."]]]},
  privatumas:{t:"Privatumo politika",sec:[
   ["1. Duomenų valdytojas","p",["MB „Baltgate“, įmonės kodas 308175773, Šilutės pl. 35G-36, LT-94105 Klaipėda, Lietuva. El. paštas: "+MAIL+". Telefonas: +370 674 35027."]],
-  ["2. Kokius duomenis tvarkome","li",["Užsakymo duomenys: vardas ir pavardė, el. paštas, telefonas.","Pristatymo duomenys: adresas, miestas, pašto kodas arba pasirinktas paštomatas; pastaba, jei ją parašėte.","Užsakymo turinys: prekės, kiekiai, kainos, nuolaidos kodas, pristatymo ir mokėjimo būdas.","Mokėjimo duomenys (jei mokate internetu per Stripe): užsakymo numeris, Stripe mokėjimo identifikatoriai, suma, data ir būsena. Mokėjimo kortelės numerio negauname ir nesaugome.","Mokėjimo duomenys (jei mokate per elektroninę bankininkystę per Paysera): užsakymo numeris, Paysera mokėjimo numeris, suma, valiuta, data, mokėjimo būsena ir požymis, ar mokėjimas bandomasis. Banko prisijungimo duomenų negauname.","Susirašinėjimas: jūsų laiškai ir mūsų atsakymai, atsisakymo pranešimai.","Techniniai duomenys: apsaugai nuo piktnaudžiavimo užsakymų programa trumpai saugo IP adresą ir užklausų skaičių."]],
-  ["3. Tikslai ir teisiniai pagrindai","li",["Užsakymui priimti, apmokėjimui patikrinti, prekei išsiųsti ir apie siuntą pranešti – sutarties vykdymas (BDAR 6 str. 1 d. b punktas).","Sąskaitoms ir apskaitai – teisinė prievolė (BDAR 6 str. 1 d. c punktas).","Atsisakymo pranešimams, garantijai ir pretenzijoms – teisinė prievolė ir sutarties vykdymas.","Apsauga nuo piktnaudžiavimo ir svetainės saugumas – mūsų teisėtas interesas (BDAR 6 str. 1 d. f punktas).","Grąžinamų siuntų atidarymą filmuojame ir fotografuojame teisėto intereso pagrindu (ginčų ir sukčiavimo prevencija, BDAR 6 str. 1 d. f punktas); įraše gali matytis siuntos lipduko duomenys (vardas, adresas, telefonas).","Jei turime dokumentais pagrįstų sukčiavimo požymių (pvz., grąžinta kita ar tuščia pakuotė, nesankcionuotas mokėjimas), užsakymo numerį, el. paštą ir požymių aprašymą tvarkome teisėto intereso pagrindu, kad prieš vykdydami naują užsakymą galėtume paprašyti papildomai patvirtinti mokėjimą ar tapatybę.","Reklaminių el. laiškų nesiunčiame."]],
+  ["2. Kokius duomenis tvarkome","li",["Užsakymo duomenys: vardas ir pavardė, el. paštas, telefonas.","Pristatymo duomenys: adresas, miestas, pašto kodas arba pasirinktas paštomatas; pastaba, jei ją parašėte.","Užsakymo turinys: prekės, kiekiai, kainos, nuolaidos kodas, pristatymo ir mokėjimo būdas.","Mokėjimo duomenys (jei mokate internetu per Stripe): užsakymo numeris, Stripe mokėjimo identifikatoriai, suma, data ir būsena. Mokėjimo kortelės numerio negauname ir nesaugome.","Mokėjimo duomenys (jei mokate per elektroninę bankininkystę per Paysera): užsakymo numeris, Paysera mokėjimo numeris, suma, valiuta, data, mokėjimo būsena ir požymis, ar mokėjimas bandomasis. Banko prisijungimo duomenų negauname.","Susirašinėjimas: jūsų laiškai ir mūsų atsakymai, atsisakymo pranešimai.","Techniniai duomenys: apsaugai nuo piktnaudžiavimo užsakymų programa trumpai saugo IP adresą ir užklausų skaičių.","Lankomumo statistika be slapukų: skaičiuojame atidarytus puslapius, prekes, krepšelio ir užsakymo žingsnius, iš kokios svetainės ar reklamos atėjote, įrenginio tipą, šalį ir miestą. Kad tas pats lankytojas per dieną būtų suskaičiuotas vieną kartą, iš IP adreso ir naršyklės pavadinimo sukuriama kasdien keičiama žymė; paties IP adreso ir naršyklės pavadinimo statistikai nesaugome."]],
+  ["3. Tikslai ir teisiniai pagrindai","li",["Užsakymui priimti, apmokėjimui patikrinti, prekei išsiųsti ir apie siuntą pranešti – sutarties vykdymas (BDAR 6 str. 1 d. b punktas).","Sąskaitoms ir apskaitai – teisinė prievolė (BDAR 6 str. 1 d. c punktas).","Atsisakymo pranešimams, garantijai ir pretenzijoms – teisinė prievolė ir sutarties vykdymas.","Apsauga nuo piktnaudžiavimo ir svetainės saugumas – mūsų teisėtas interesas (BDAR 6 str. 1 d. f punktas).","Lankomumo statistika be slapukų – mūsų teisėtas interesas žinoti, ar svetainė ir reklama veikia (BDAR 6 str. 1 d. f punktas).","Grąžinamų siuntų atidarymą filmuojame ir fotografuojame teisėto intereso pagrindu (ginčų ir sukčiavimo prevencija, BDAR 6 str. 1 d. f punktas); įraše gali matytis siuntos lipduko duomenys (vardas, adresas, telefonas).","Jei turime dokumentais pagrįstų sukčiavimo požymių (pvz., grąžinta kita ar tuščia pakuotė, nesankcionuotas mokėjimas), užsakymo numerį, el. paštą ir požymių aprašymą tvarkome teisėto intereso pagrindu, kad prieš vykdydami naują užsakymą galėtume paprašyti papildomai patvirtinti mokėjimą ar tapatybę.","Reklaminių el. laiškų nesiunčiame."]],
   ["4. Kam perduodame duomenis","li",["Siuntų vežėjams (Omniva, DPD, Venipak, Unisend (buv. LP Express)) – vardas, telefonas, el. paštas, adresas arba paštomatas, kad galėtų pristatyti prekę.","Tiekėjams Europos Sąjungoje, kurie siunčia prekę tiesiai jums, – tik siuntai reikalingi duomenys: vardas, adresas arba paštomatas, telefonas.","Mokėjimų paslaugų teikėjui Stripe Payments Europe, Limited (Airija) – el. paštas, užsakymo numeris, suma. Mokant internetu Stripe tvarko ir mokėjimo duomenis; kai kuriais atvejais Stripe yra savarankiškas duomenų valdytojas (stripe.com/privacy).","Mokėjimų paslaugų teikėjui UAB „Paysera LT“ (licencijuota elektroninių pinigų įstaiga, Lietuva), jei mokate per elektroninę bankininkystę, – el. paštas, užsakymo numeris, suma. Mokėjimo duomenis (pvz., mokėtojo vardą ir sąskaitą) Paysera tvarko kaip savarankiškas duomenų valdytojas (paysera.lt).","El. laiškų siuntimo paslaugų teikėjui Brevo (Prancūzija) – el. paštas, vardas ir užsakymo laiškų turinys (užsakymo patvirtinimai, mokėjimo ir siuntos pranešimai).","Serverių paslaugų teikėjui Cherry Servers (Lietuva) – jo serveriuose veikia užsakymų programa ir saugomi užsakymų duomenys.","Svetainės talpinimo paslaugų teikėjui GitHub, Inc. (JAV) – svetainės puslapiai pateikiami per GitHub Pages; teikėjas mato techninius užklausos duomenis (IP adresą, naršyklę).","Valstybės institucijoms – tik kai to reikalauja įstatymai."]],
   ["5. Išoriniai ištekliai puslapyje","li",["Prekių nuotraukos įkeliamos iš tiekėjų svetainių, todėl atidarius puslapį jūsų naršyklė kreipiasi į tiekėjo serverį ir jis gali matyti jūsų IP adresą ir naršyklės duomenis.","Šriftai įkeliami iš Google Fonts (Google Ireland Limited) – Google gauna jūsų IP adresą ir naršyklės duomenis."]],
   ["6. Perdavimas už ES / EEE ribų","p",["GitHub, Inc., Google ir Stripe duomenis gali perduoti į JAV pagal ES ir JAV duomenų apsaugos sistemą (EU–U.S. Data Privacy Framework) arba Europos Komisijos patvirtintas standartines sutarčių sąlygas."]],
-  ["7. Kiek laiko saugome","li",["Užsakymo, mokėjimo ir apskaitos duomenys – 10 metų (apskaitos reikalavimai).","Atsisakymo pranešimai ir pretenzijos – 3 metai.","Grąžinamų siuntų atidarymo vaizdo įrašai ir nuotraukos – iki ginčo išsprendimo, bet ne ilgiau nei 12 mėnesių.","Sukčiavimo požymių įrašai – 3 metai.","Techniniai apsaugos duomenys (IP adresai) – tik trumpą laiką, kiek reikia apsaugai nuo piktnaudžiavimo."]],
+  ["7. Kiek laiko saugome","li",["Užsakymo, mokėjimo ir apskaitos duomenys – 10 metų (apskaitos reikalavimai).","Atsisakymo pranešimai ir pretenzijos – 3 metai.","Grąžinamų siuntų atidarymo vaizdo įrašai ir nuotraukos – iki ginčo išsprendimo, bet ne ilgiau nei 12 mėnesių.","Sukčiavimo požymių įrašai – 3 metai.","Techniniai apsaugos duomenys (IP adresai) – tik trumpą laiką, kiek reikia apsaugai nuo piktnaudžiavimo.","Lankomumo statistikos dienos žymė – iki kitos dienos; vėliau lieka tik bendri skaičiai."]],
   ["8. Jūsų teisės","p",["Turite teisę susipažinti su savo duomenimis, juos ištaisyti arba ištrinti, apriboti jų tvarkymą, gauti juos perkeliamu formatu ir nesutikti, kad jie būtų tvarkomi teisėto intereso pagrindu. Rašykite "+MAIL+" – atsakysime ne vėliau kaip per 1 mėnesį. Skundą galite pateikti Valstybinei duomenų apsaugos inspekcijai (L. Sapiegos g. 17, LT-10312 Vilnius, vdai.lrv.lt)."]],
   ["9. Slapukai ir naršyklės saugykla","li",["Analitikos, reklamos ir sekimo slapukų nenaudojame.","Naudojame tik būtiną naršyklės vietinę saugyklą (localStorage): „mr_cart“ – krepšelio turinys, „mr_ck“ – kad pranešimą apie saugyklą jau matėte. Šie duomenys lieka jūsų naršyklėje ir mums nesiunčiami, kol nepateikiate užsakymo.","Mokant internetu, sesijos saugykloje (sessionStorage) laikinai įsimenamas užsakymo numeris ir el. paštas, kad grįžus iš Stripe ar Paysera galėtume parodyti mokėjimo būseną.","Stripe mokėjimo puslapio slapukus reglamentuoja Stripe slapukų politika.","Saugyklą galite bet kada išvalyti naršyklės nustatymuose."]],
   ["10. Ar duomenys privalomi?","p",["Vardas, el. paštas, telefonas ir pristatymo adresas ar paštomatas reikalingi užsakymui priimti ir pristatyti. Pastaba ir nuolaidos kodas – neprivalomi. Profiliavimo nevykdome ir automatizuotų sprendimų, turinčių teisinių pasekmių, nepriimame."]]]},
@@ -761,7 +763,7 @@ function openInfo(id){
      <a class="cta" href="mailto:${MAIL}?subject=${encodeURIComponent("Sutarties atsisakymas")}&amp;body=${encodeURIComponent(body)}">Atsiųsti formą el. paštu</a>`;
   }
   if(x.note)h+=`<p class="note">${esc(x.note)}</p>`;
-  h+=`<p class="note">Pardavėjas: ${esc(SELLER)}</p><p class="note">Paskutinį kartą atnaujinta 2026-12-17.</p>`;
+  h+=`<p class="note">Pardavėjas: ${esc(SELLER)}</p><p class="note">Paskutinį kartą atnaujinta ${key==="privatumas"?"2026-12-31":"2026-12-17"}.</p>`;
   $("#infoB").innerHTML=h;
   const wh=$("#wdHost");if(wh&&window.MR&&typeof window.MR.mountWithdraw==="function")window.MR.mountWithdraw(wh);
   openDlg($("#infoDlg"));
